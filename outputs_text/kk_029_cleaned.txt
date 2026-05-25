@@ -1,0 +1,8 @@
+Ans.)
+
+In △ ABC
+Tan θ = P/B
+
+Tan 30' = h/30
+
+[diagram: right triangle ABC with height h (km), base AC = 30 m, angle 30° at C]

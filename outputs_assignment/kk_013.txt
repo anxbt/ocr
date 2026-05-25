@@ -1,0 +1,9 @@
+image_id: kk_013.jpg
+has_cancelled_work: true
+regions:
+  - label: scribbled_out
+    box: [75, 90, 105, 115]
+    recommendation: ignore_for_grading
+  - label: valid_answer
+    box: [48, 205, 200, 240]
+    recommendation: keep_as_answer

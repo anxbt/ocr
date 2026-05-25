@@ -1,0 +1,49 @@
+=== kk_050.jpg : OCR diff ===
+Characters before masking: 519
+Characters after masking:  561
+Characters removed:        -42
+
+Lines removed by masking (these were inside cancelled regions):
+  - Supplementary Sheet No.: (2) Signature of Student's
+  - So   a = n^2  1
+  -      b =  n  1          put value according
+  -      c =     2
+  - 8   we have eq^n
+  -               P(n) = 6n^2 - 3 - 7n
+  -          we know that
+  -                          n^2 - n - 1
+  -     So, we will change the equation
+  -                     6n^2 - 7n - 3
+
+--- unified diff ---
+--- kk_050.jpg BEFORE masking
++++ kk_050.jpg AFTER masking
+@@ -2,3 +2,3 @@
+ Subject: Math Exam Date & Day: 08/05 Saturday Exam Room No.: 213
+-Supplementary Sheet No.: (2) Signature of Student's
++Supplementary Sheet No.: [2] Signature of Student's
+ 
+@@ -6,5 +6,5 @@
+ 
+-So   a = n^2  1
+-     b =  n  1          put value according
+-     c =     2
++So    a =  n^2  1
++      b =   n   1          put  value  according
++      c =       2
+ 
+@@ -13,8 +13,8 @@
+ 
+-8   we have eq^n
+-              P(n) = 6n^2 - 3 - 7n
+-         we know that
+-                         n^2 - n - 1
+-    So, we will change the equation
++8   we have  eq^n
++                  P(n) = 6n^2 - 3 - 7n
++              we  know  that
++                              n^2 - n - 1
++         So,  we  will  change  the  equation
+ 
+-                    6n^2 - 7n - 3
++                         6n^2 - 7n - 3

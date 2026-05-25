@@ -1,0 +1,58 @@
+=== kk_002.jpg : OCR diff ===
+Characters before masking: 554
+Characters after masking:  547
+Characters removed:        7
+
+Lines removed by masking (these were inside cancelled regions):
+  - 12 v=u+at , Given u=0 (Rest) a=at
+  - = 0+t×t ∴ v=at^2
+  - 15 Displacement = πr^2/2 [12:00noon to 12:30pm]
+  - = 22/7 × 10×10 / 2
+  - = 22×10×10 / 7×2
+  - = 11×10^2 / 7
+  - = 1.57 ×10^2 [approx]
+  - Distance = 12×πr^2 + πr^2/2
+  - = 12×22/7 ×10×10 + 1.57×10^2
+  - [diagram: number line showing values 200, 220, 250, 260 with markings at 20, 25, 28]
+  - 3.14×10×10 / 2
+
+--- unified diff ---
+--- kk_002.jpg BEFORE masking
++++ kk_002.jpg AFTER masking
+@@ -2,4 +2,4 @@
+ 
+-12 v=u+at , Given u=0 (Rest) a=at
+-= 0+t×t ∴ v=at^2
++v = u+at , Given u=0 (Rest) a=at
++= 0+at ∴ v = at^2
+ 
+@@ -11,12 +11,17 @@
+ 
+-15 Displacement = πr^2/2 [12:00noon to 12:30pm]
+-= 22/7 × 10×10 / 2
+-= 22×10×10 / 7×2
+-= 11×10^2 / 7
+-= 1.57 ×10^2 [approx]
++15 Displacement = 7Tr^2/2 [12:00noon to 12:30pm]
+ 
+-Distance = 12×πr^2 + πr^2/2
+-= 12×22/7 ×10×10 + 1.57×10^2
++= 22 x 10x10 / 7
++2
++1
+ 
+-[diagram: number line showing values 200, 220, 250, 260 with markings at 20, 25, 28]
++= 22x10x10 / 7x2
++= 11x10^2 / 7
++= 1.57 x10^2 [approx]
++
++Distance = 12x7Tr^2 + 7Tr^2/2
++
++= 12x22x10x10/7 + 1.57x10^2
++
++[diagram: number line showing 200, 220, 250, 260 with markings at 20, 25, 28]
+ 
+@@ -25,2 +30,2 @@
+ 341
+-3.14×10×10 / 2
++3.14x10x10/2

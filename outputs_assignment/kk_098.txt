@@ -1,0 +1,6 @@
+image_id: kk_098.jpg
+has_cancelled_work: true
+regions:
+  - label: scribbled_out
+    box: [195, 557, 400, 595]
+    recommendation: ignore_for_grading

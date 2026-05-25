@@ -1,0 +1,68 @@
+=== kk_001.jpg : OCR diff ===
+Characters before masking: 476
+Characters after masking:  422
+Characters removed:        54
+
+Lines removed by masking (these were inside cancelled regions):
+  - plant Q 13 =>
+  - ces.
+  - [diagram: three overlapping circles]
+  - 
+  - [diagram: Venn diagram with three overlapping circles labeled "Ge", "Nucle", "avoid" on left, "cell membrane", "Nucleus", "cell wall" in middle, "cytoplasm", "chloroplast" on right]
+  - 4
+  - 14 = X ✓
+  - ical 15 => X ✓
+  - Q 16 => X
+  - Q 17 => communicable diseases are diseases
+  - that can spread through person to
+  - person.
+  - Q 18 => Vacinations and wearing make and
+  - not to be so close contact with
+  - someone who is infected.
+  - Q 19 =>
+
+--- unified diff ---
+--- kk_001.jpg BEFORE masking
++++ kk_001.jpg AFTER masking
+@@ -1,3 +1,4 @@
+-plant Q 13 =>
+-ces.
++plant ces.
++
++Q 13 =>
+ 
+@@ -7,24 +8,20 @@
+ 
+-[diagram: three overlapping circles]
+-
+ Q 13 =>
+ 
+-[diagram: Venn diagram with three overlapping circles labeled "Ge", "Nucle", "avoid" on left, "cell membrane", "Nucleus", "cell wall" in middle, "cytoplasm", "chloroplast" on right]
++[diagram: Venn diagram with three overlapping circles labeled "Ge", "Mude avoid", "cell membrane Nucleas cell wall", "cytopi as m chloro plast"]
+ 
+-4
+-14 = X ✓
++sm.
++Rhizo
++en of
++ho
+ 
+-ical 15 => X ✓
++ical 15 => [redacted] v
+ 
+-Q 16 => X
++O 16 => x
+ 
+-Q 17 => communicable diseases are diseases
+-that can spread through person to
+-person.
++O 17 => communicable diseases are diseases that can spread through person to person.
+ 
+-Q 18 => Vacinations and wearing make and
+-not to be so close contact with
+-someone who is infected.
++O 18 => Vacinations and wearing make and not to be or close contact with someone who is infected.
+ 
+-Q 19 =>
++O 19 =>
+ Next page

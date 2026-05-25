@@ -1,0 +1,54 @@
+=== kk_094.jpg : OCR diff ===
+Characters before masking: 327
+Characters after masking:  296
+Characters removed:        31
+
+Lines removed by masking (these were inside cancelled regions):
+  - 9) In △ABC
+  - b = h√3 m  ——— (1)
+  - tan 30 = h√3
+  - 80-h
+  - Therefore   AB = 20√2    wh
+  - 80° 206 m
+  - [diagram: brief description of triangle with points A, B, C, D, E showing angles 60° and 30° with height h m marked]
+  - 
+  - Tan 30 = h√3
+  - 80-h
+  - 
+  - 80-h = 3h
+  - 80   = 4m
+
+--- unified diff ---
+--- kk_094.jpg BEFORE masking
++++ kk_094.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-9) In △ABC
++q) In △ABC
+ then θ = AB
+@@ -10,3 +10,3 @@
+ 
+-b = h√3 m  ——— (1)
++b = h√3 m  ——  (1)
+ In △CDE
+@@ -16,4 +16,4 @@
+ 
+-tan 30 = h√3
+-80-h
++Tan 30 = h√3
++80 - h
+ 
+@@ -27,11 +27,5 @@
+ 
+-Therefore   AB = 20√2    wh
+-80° 206 m
++There fore   AB = 20√2    2h
++80  206m
+ 
+-[diagram: brief description of triangle with points A, B, C, D, E showing angles 60° and 30° with height h m marked]
+-
+-Tan 30 = h√3
+-80-h
+-
+-80-h = 3h
+-80   = 4m
++[diagram: triangle with points A, B, C, D, E marked, angles 60° and 30° shown at base, height h marked on right side]

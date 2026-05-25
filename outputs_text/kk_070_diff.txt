@@ -1,0 +1,30 @@
+=== kk_070.jpg : OCR diff ===
+Characters before masking: 153
+Characters after masking:  157
+Characters removed:        -4
+
+Lines removed by masking (these were inside cancelled regions):
+  - Que 3.13    a, B
+  - 2 (x-2)   (3x+2)
+  - a            B
+  - 2x = 0      |  3x+2 = 0
+  - x = -2      |  x = -2/3
+
+--- unified diff ---
+--- kk_070.jpg BEFORE masking
++++ kk_070.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-Que 3.13    a, B
++Que 3.13   a, B
+ 
+@@ -8,6 +8,6 @@
+ 4x^2 - 2x + 3x + 2
+-2 (x-2)   (3x+2)
+-a            B
++2 (x-2)   (3 x+2)
++α            B
+ 
+-2x = 0      |  3x+2 = 0
+-x = -2      |  x = -2/3
++2 x = 0       |  3x+2 = 0
++x = -2        |  x = -2/3

@@ -1,0 +1,10 @@
+1/sqrt(3) = h/30
+
+sqrt(3)h = 30
+h = 30/sqrt(3)
+
+h = 30/sqrt(3) x sqrt(3)/sqrt(3)
+
+h = 10*20sqrt(3)/2
+
+h = 10sqrt(3)     h = 10sqrt(3) m

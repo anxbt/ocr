@@ -1,0 +1,25 @@
+=== kk_039.jpg : OCR diff ===
+Characters before masking: 307
+Characters after masking:  271
+Characters removed:        36
+
+Lines removed by masking (these were inside cancelled regions):
+  - = 40√5/3 × (crossed out) 40√3/3
+  - ∴ x = 40√3
+  - [diagram: small right triangle with angle 30, hypotenuse 20, showing √3/2, 120/2c in corner]
+
+--- unified diff ---
+--- kk_039.jpg BEFORE masking
++++ kk_039.jpg AFTER masking
+@@ -15,6 +15,8 @@
+ 
+-= 40√5/3 × (crossed out) 40√3/3
++= 40√5/3
+ 
+-∴ x = 40√3
++x = 40√3
+ 
+-[diagram: small right triangle with angle 30, hypotenuse 20, showing √3/2, 120/2c in corner]
++[diagram: small right triangle with angle 30, hypotenuse 20, labeled η]
++
++√3 , 120/x

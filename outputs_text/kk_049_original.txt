@@ -1,0 +1,18 @@
+1/√3 = 20/d
+
+d = 20√3
+
+distance of building and car is 20√3.
+
+7   a & β are Two zeroes
+find :- a/β + β/a
+
+so,        a/β + β/a
+
+→    α β + α       →    -b/a
+      β α                   c/a
+
+=)    -b/a          →    -b
+      c/a                  ac
+
+We have   r a   quatric equation.

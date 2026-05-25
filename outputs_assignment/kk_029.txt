@@ -1,0 +1,6 @@
+image_id: kk_029.jpg
+has_cancelled_work: true
+regions:
+  - label: crossed_out
+    box: [155, 45, 480, 95]
+    recommendation: ignore_for_grading

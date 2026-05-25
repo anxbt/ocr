@@ -1,0 +1,24 @@
+=== kk_067.jpg : OCR diff ===
+Characters before masking: 132
+Characters after masking:  126
+Characters removed:        6
+
+Lines removed by masking (these were inside cancelled regions):
+  - [diagram: small box with "k = 1" inside, and another small box with "a" inside]
+  - a/B = c/a
+  - dx + dk/dk = 1
+
+--- unified diff ---
+--- kk_067.jpg BEFORE masking
++++ kk_067.jpg AFTER masking
+@@ -1,7 +1,7 @@
+ c.)
++
+ Value of |k = a| and |B = |
+-[diagram: small box with "k = 1" inside, and another small box with "a" inside]
+ 
+-a/B = c/a
++[diagram: rectangle labeled k=1]     [diagram: rectangle labeled k=2]
+ 
+-dx + dk/dk = 1
++dx + 1/k          a/B = c/a

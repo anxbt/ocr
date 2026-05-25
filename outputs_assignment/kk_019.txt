@@ -1,0 +1,12 @@
+image_id: kk_019.jpg
+has_cancelled_work: true
+regions:
+  - label: cancelled_work
+    box: [45, 38, 227, 339]
+    recommendation: ignore_for_grading
+  - label: valid_answer
+    box: [85, 506, 185, 533]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [112, 577, 245, 605]
+    recommendation: keep_as_answer

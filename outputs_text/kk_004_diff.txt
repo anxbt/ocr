@@ -1,0 +1,27 @@
+=== kk_004.jpg : OCR diff ===
+Characters before masking: 65
+Characters after masking:  140
+Characters removed:        -75
+
+Lines removed by masking (these were inside cancelled regions):
+  - 10/2 · 2
+  - 
+  - 10 x 10 = 100
+  - 
+  - 100 = 9x10^2 x 9^2 / 0.6
+  - 
+  - 60 = 9^2 6 / 9x10^2
+
+--- unified diff ---
+--- kk_004.jpg BEFORE masking
++++ kk_004.jpg AFTER masking
+@@ -2,8 +2,2 @@
+ 
+-10/2 · 2
+-
+-10 x 10 = 100
+-
+-100 = 9x10^2 x 9^2 / 0.6
+-
+-60 = 9^2 6 / 9x10^2
++[diagram: two diagonal lines drawn on lined notebook paper, one slanting down-right from upper area, one slanting up-right from lower area]

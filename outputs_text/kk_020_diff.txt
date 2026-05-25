@@ -1,0 +1,16 @@
+=== kk_020.jpg : OCR diff ===
+Characters before masking: 291
+Characters after masking:  289
+Characters removed:        2
+
+Lines removed by masking (these were inside cancelled regions):
+  - [diagram: right triangle with vertex A at top, B at bottom left, C at bottom right, height labeled H m on vertical side AB, base labeled 30 m on BC, angle of 30 at C]
+
+--- unified diff ---
+--- kk_020.jpg BEFORE masking
++++ kk_020.jpg AFTER masking
+@@ -2,3 +2,3 @@
+ 
+-[diagram: right triangle with vertex A at top, B at bottom left, C at bottom right, height labeled H m on vertical side AB, base labeled 30 m on BC, angle of 30 at C]
++[diagram: right triangle with vertex A at top, B at bottom left, C at bottom right. Height labeled H m on left side, base labeled 30 m on bottom, angle of 30° at C]
+ 

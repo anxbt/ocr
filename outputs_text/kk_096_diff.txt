@@ -1,0 +1,41 @@
+=== kk_096.jpg : OCR diff ===
+Characters before masking: 631
+Characters after masking:  675
+Characters removed:        -44
+
+Lines removed by masking (these were inside cancelled regions):
+  - n(LUM) = 18 + 180 = [360]
+  - 2. 500/x = 5n/6 = 30.
+  - 
+  - (iii) {1, 2, 3, 4, 5}     (iv) {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30}
+  - [diagram: graph of y = |x| with V-shape, axes labeled from -4 to 4]
+  - [diagram: graph of y = [x] (floor function) with step function plotted on coordinate axes]
+
+--- unified diff ---
+--- kk_096.jpg BEFORE masking
++++ kk_096.jpg AFTER masking
+@@ -5,3 +5,3 @@
+ n(LUM) = 180 + 275 - 95
+-n(LUM) = 18 + 180 = [360]
++n(LUM) = 18 + 180 = 360.
+ 
+@@ -12,3 +12,3 @@
+ 
+-2. 500/x = 5n/6 = 30.
++2.  500/x = 5n/6  = 30.
+ 
+@@ -17,7 +17,6 @@
+ 3.(i) {-2, -1, 0, 1, 2, 3, 4, 5, 6}     (ii) {08, 17, 26, 35, 44, 53, 62, 71, 80}
+-
+-(iii) {1, 2, 3, 4, 5}     (iv) {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30}
++(iii) {1, 2, 3, 4, 5}                    (iv) {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30}
+ 
+ (4).
+-[diagram: graph of y = |x| with V-shape, axes labeled from -4 to 4]
++[diagram: graph of y = |x| with V-shape, axes labeled from -4 to 4 on x-axis and 1 to 4 on y-axis]
+ domain = R
+@@ -26,3 +25,3 @@
+ 
+-[diagram: graph of y = [x] (floor function) with step function plotted on coordinate axes]
++[diagram: graph of y = [x] (floor function) showing step function with coordinate axes]
+ y = [x]

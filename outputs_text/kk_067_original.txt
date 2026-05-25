@@ -1,0 +1,7 @@
+c.)
+Value of |k = a| and |B = |
+[diagram: small box with "k = 1" inside, and another small box with "a" inside]
+
+a/B = c/a
+
+dx + dk/dk = 1

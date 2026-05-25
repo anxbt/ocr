@@ -1,0 +1,38 @@
+=== kk_042.jpg : OCR diff ===
+Characters before masking: 450
+Characters after masking:  362
+Characters removed:        88
+
+Lines removed by masking (these were inside cancelled regions):
+  - Examination Name: BRPT TEST
+  - 02   (a) 45°
+  - 02   (B) 1,2
+  - 03   (crossed out) (B) 10/3 m
+  - a4   (D) -5
+  - [diagram: right triangle with vertices labeled B (top left), A (bottom left), C (bottom right), with angle 30° at A, sides labeled 20h/m on the left and 10° on the hypotenuse]
+
+--- unified diff ---
+--- kk_042.jpg BEFORE masking
++++ kk_042.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-Examination Name: BRPT TEST
++Examination Name: BRPT Test
+ Name of Student's: Harish Saini
+@@ -7,9 +7,9 @@
+ 
+-02   (a) 45°
++02    (a) 45°
+ 
+-02   (B) 1,2
++02    (B) 1, 2
+ 
+-03   (crossed out) (B) 10/3 m
++03    (B) 10/3 m
+ 
+-a4   (D) -5
++a4    (D) -5
+ 
+@@ -18,2 +18,2 @@
+ 05
+-[diagram: right triangle with vertices labeled B (top left), A (bottom left), C (bottom right), with angle 30° at A, sides labeled 20h/m on the left and 10° on the hypotenuse]
++[diagram: right triangle with vertices B, A, C; angle at A is 30°; sides labeled 20√3 m and 10°]

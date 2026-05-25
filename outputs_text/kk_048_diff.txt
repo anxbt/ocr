@@ -1,0 +1,54 @@
+=== kk_048.jpg : OCR diff ===
+Characters before masking: 396
+Characters after masking:  326
+Characters removed:        70
+
+Lines removed by masking (these were inside cancelled regions):
+  - 30 = 13 H
+  - 30/3 / 3 = H
+  - 10/3 = H
+  - The height of the tower is 10/3
+  - p(x) = 2x^2 + x - 6
+  - b = 1          =) 2x^2 + 4x - 3x - 6
+  - c = 6          =) 2x(x + 2) - 3(x + 2)
+  -                =) (2x - 3)(x + 2)
+  -                2x - 3 = 0        x + 2 = 0
+  -                x = 3/2           y = -2
+
+--- unified diff ---
+--- kk_048.jpg BEFORE masking
++++ kk_048.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-30 = 13 H
++30 = 13H
+ 
+@@ -4,7 +4,7 @@
+ 
+-30/3 / 3 = H
++H/3
+ 
+-10/3 = H
++10(3 = H
+ 
+-The height of the tower is 10/3
++The height of the tower is 10(3)
+ 
+@@ -13,9 +13,12 @@
+ Find Zeroes and sum and Product.
+-p(x) = 2x^2 + x - 6
++P(x) = 2x^2 + x - 6
+ a = 2
+-b = 1          =) 2x^2 + 4x - 3x - 6
+-c = 6          =) 2x(x + 2) - 3(x + 2)
+-               =) (2x - 3)(x + 2)
+-               2x - 3 = 0        x + 2 = 0
+-               x = 3/2           y = -2
++b = 1
++c = 6
++
++=> 2x^2 + 4x - 3x - 6
++=> 2x(x + 2) - 3(x + 2)
++=> (2x - 3)(x + 2)
++2x - 3 = 0          x + 2 = 0
++x = 3/2             y = -2
+ 

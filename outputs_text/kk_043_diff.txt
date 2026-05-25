@@ -1,0 +1,39 @@
+=== kk_043.jpg : OCR diff ===
+Characters before masking: 224
+Characters after masking:  166
+Characters removed:        58
+
+Lines removed by masking (these were inside cancelled regions):
+  - tan 30 = 30
+  - x
+  - 6   2x^2 + x - 6
+  - -2x^2 + 4x - 6
+  - 2x^2 + 4x + 3 - 6
+  - 2x(2x - 3) + (
+  - 2z^2 - 4x + 3 - 5
+
+--- unified diff ---
+--- kk_043.jpg BEFORE masking
++++ kk_043.jpg AFTER masking
+@@ -4,4 +4,3 @@
+ 
+-tan 30 = 30
+-x
++tan30 = 30/x
+ 
+@@ -11,9 +10,10 @@
+ 
+-6   2x^2 + x - 6
+--2x^2 + 4x - 6
+-2x^2 + 4x + 3 - 6
+-2x(2x - 3) + (
++6
++
++-6
++2y
++21
+ 
+ 6   2x^2 + x - 6
+-2z^2 - 4x + 3 - 5
++2z^2 - 4x+3-5
+ 2x(2x-2)2x(2x+6)

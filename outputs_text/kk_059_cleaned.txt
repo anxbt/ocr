@@ -1,0 +1,22 @@
+14) Let 5 + 6√7 be rational.
+=> 5+6√7 = a/b (where a,b are integers and b ≠ 0)
+
+=> 6√7 = a - 5
+6√7 = ab - 5b / b
+
+√7 = a-5b / 6b (a-5b is rational as a,b are integers
+
+Now, let √7 be rational.
+: √7 = a/b (where a, b are co-prime and b ≠ 0
+
+√7b = a (squaring both sides)
+7b^2 = a^2. ___(1)
+7 divides a^2
+7 divides a
+Let c be any integer.
+a = 7c (squaring both sides)
+a^2 = 49c^2.___(2)
+from (1) and (2),
+7b^2 = 49c^2
+7 divides b^2.
+7 divides b.

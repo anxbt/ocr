@@ -1,0 +1,7 @@
+c.)
+
+Value of |k = a| and |B = |
+
+[diagram: rectangle labeled k=1]     [diagram: rectangle labeled k=2]
+
+dx + 1/k          a/B = c/a

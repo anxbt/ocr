@@ -1,0 +1,9 @@
+n^2 + n - 2
+
+So    a =    n^2   1
+      b =    n    1          put   value   according
+      c =         2
+
+
+                        -b        =>    -1
+                        ca               2

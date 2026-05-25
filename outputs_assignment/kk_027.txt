@@ -1,0 +1,30 @@
+image_id: kk_027.jpg
+has_cancelled_work: false
+regions:
+  - label: valid_answer
+    box: [135, 294, 270, 340]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 218, 270, 270]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 145, 355, 190]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 70, 355, 110]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [185, 35, 305, 60]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [595, 10, 620, 25]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [760, 170, 775, 185]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [595, 185, 610, 200]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [755, 160, 775, 175]
+    recommendation: keep_as_answer

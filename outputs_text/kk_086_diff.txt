@@ -1,0 +1,71 @@
+=== kk_086.jpg : OCR diff ===
+Characters before masking: 743
+Characters after masking:  773
+Characters removed:        -30
+
+Lines removed by masking (these were inside cancelled regions):
+  - Name of Student's: Ankit Meena Class & Section: 10th CBB Reg. No.: 3280374
+  - aB = c/a          y
+  - a + 1/a = B    8k   K = 1/4          2a^2 - a + 8K
+  -                   1                    2a + 8K
+  -                                         K = a/2a
+  - Q(16)
+  - i)  2x^2 - x + 8K
+  -     ac = a
+  -     2a^2 - a + 8K
+  -     a+B = a    aB = 1/a
+  -     x^2 - (a+B)x + aB
+  -     => x^2 - ax + 1/a     => 9x^2 - 2ax + 1
+  - ii)  a + B = -b/a                    2x^2 - x + 2
+  -                                       2x^2 - 2x + 2x + 2
+  -      a + B = (-2x)         2(2x-2) + 2(2x-2)
+  -                   2         (2x-2)(2x+2)
+  -      a+B = -2x
+  -           2          x = a    B = a
+  -           1          a^2      B = 1^2
+
+--- unified diff ---
+--- kk_086.jpg BEFORE masking
++++ kk_086.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-Name of Student's: Ankit Meena Class & Section: 10th CBB Reg. No.: 3280374
++Name of Student's: Ankit Meena Class & Section: 10th CBB Reg. No.: 3080374
+ Subject: Maths Exam Date & Day: 2 15 /26 Saturday Exam Room No.: 301
+@@ -4,23 +4,19 @@
+ 
+-aB = c/a          y
+-a + 1/a = B    8k   K = 1/4          2a^2 - a + 8K
+-                  1                    2a + 8K
+-                                        K = a/2a
++Q(16)
++i) 2x^2 - x + 8K
+ 
+-Q(16)
+-i)  2x^2 - x + 8K
+-    ac = a
+-    2a^2 - a + 8K
++αB = c/a          y
++α + 1/α = B    8k    K = 1/4          2α^2 - α + 8K
++                  2↑1                        2α + 8K
++                                              K = α/2a
+ 
+-    a+B = a    aB = 1/a
++α+B = a    αB = 1/a
+ 
+-    x^2 - (a+B)x + aB
+-    => x^2 - ax + 1/a     => 9x^2 - 2ax + 1
++&α ← uu4 6 K
+ 
+-ii)  a + B = -b/a                    2x^2 - x + 2
+-                                      2x^2 - 2x + 2x + 2
+-     a + B = (-2x)         2(2x-2) + 2(2x-2)
+-                  2         (2x-2)(2x+2)
+-     a+B = -2x
+-          2          x = a    B = a
+-          1          a^2      B = 1^2
++ii) α + B = -b/a                              2x^2 - x + 2
++                                               2x^2 - 2x + 2x + 2
++    = -2a/2          α + B = (-2x)           2x(2x-2) + 2(2x-2)
++                           2                  (2x-2)(2x+2)
++    1                                         x = 2/1 |    B = 2/1
++                                              α = 2↑  |    B = 1^x

@@ -1,0 +1,6 @@
+image_id: kk_064.jpg
+has_cancelled_work: true
+regions:
+  - label: scribbled_out
+    box: [55, 20, 100, 60]
+    recommendation: ignore_for_grading

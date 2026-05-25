@@ -1,0 +1,19 @@
+87.
+
+[diagram: right triangle with hypotenuse AB = 20m, angle 30° at A, right angle at C]
+
+AB = 20 m
+BC = x
+Elevation angle = 30°
+
+sin 30° = AB/AC
+
+√3/2 = 20/x
+
+√3x = 120
+x = 120/√3 × √3/√3
+
+40
+120√3/3
+
+∴ x = 40√3

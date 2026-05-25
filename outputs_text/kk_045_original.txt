@@ -1,0 +1,23 @@
+Section-C
+
+Ques9) In △ ABC
+tan O = P/B
+
+tan60° = AB/BC
+
+√3/1 = h/x
+
+h = x√3 - - - (1)
+
+In △ ECD
+tan O = P/B
+
+tan30° = ED/CD
+
+1/√3 = ED/CD
+
+CD = ED√3
+80-x = x√3 x √3
+x = 80-x/√3
+
+[diagram: right triangle setup showing points A and E at top, B and D at bottom, with C between B and D on ground level, height h m marked, angles 60° and 30° at C, distance x from B to C, 80-x from C to D, total distance 80m marked]

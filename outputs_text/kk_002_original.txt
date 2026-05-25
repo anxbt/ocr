@@ -1,0 +1,26 @@
+11 Incomplete Question
+
+12 v=u+at , Given u=0 (Rest) a=at
+= 0+t×t ∴ v=at^2
+
+13 We cannot have a negative value in speed as speed is a
+scalar quantity whereas we can have displacement negative as
+displacement is a vector quantity.
+
+14 Not done [Non evaluative]
+
+15 Displacement = πr^2/2 [12:00noon to 12:30pm]
+= 22/7 × 10×10 / 2
+= 22×10×10 / 7×2
+= 11×10^2 / 7
+= 1.57 ×10^2 [approx]
+
+Distance = 12×πr^2 + πr^2/2
+= 12×22/7 ×10×10 + 1.57×10^2
+
+[diagram: number line showing values 200, 220, 250, 260 with markings at 20, 25, 28]
+
+[diagram: circle with radius 10m]
+
+341
+3.14×10×10 / 2

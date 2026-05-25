@@ -1,0 +1,22 @@
+=== kk_059.jpg : OCR diff ===
+Characters before masking: 421
+Characters after masking:  422
+Characters removed:        -1
+
+Lines removed by masking (these were inside cancelled regions):
+  - √7 = a/b (where a, b are co-prime and b ≠ 0
+  - a^2 = 49c^2. ___(2)
+
+--- unified diff ---
+--- kk_059.jpg BEFORE masking
++++ kk_059.jpg AFTER masking
+@@ -9,3 +9,3 @@
+ Now, let √7 be rational.
+-√7 = a/b (where a, b are co-prime and b ≠ 0
++: √7 = a/b (where a, b are co-prime and b ≠ 0
+ 
+@@ -17,3 +17,3 @@
+ a = 7c (squaring both sides)
+-a^2 = 49c^2. ___(2)
++a^2 = 49c^2.___(2)
+ from (1) and (2),

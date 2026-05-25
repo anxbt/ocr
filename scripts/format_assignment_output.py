@@ -65,33 +65,43 @@ def format_image(img_path: Path, label_path: Path, classes: list) -> dict:
     if img is None:
         return {
             'image_id': img_path.name,
+            'status': 'image_unreadable',
             'has_cancelled_work': False,
             'regions': [],
-            'note': 'image unreadable',
         }
     h, w = img.shape[:2]
 
+    if not label_path.exists():
+        return {
+            'image_id': img_path.name,
+            'image_size': [w, h],
+            'status': 'labeling_failed',
+            'has_cancelled_work': None,
+            'regions': [],
+            'note': 'VLM labeling did not produce a result for this image - manual review required',
+        }
+
     regions = []
-    if label_path.exists():
-        for line in label_path.read_text().splitlines():
-            parsed = yolo_to_pixel(line, w, h)
-            if parsed is None:
-                continue
-            class_id, box = parsed
-            if class_id >= len(classes):
-                continue
-            label = classes[class_id]
-            regions.append({
-                'label': label,
-                'box': box,
-                'recommendation': RECOMMENDATION.get(label, 'manual_review'),
-            })
+    for line in label_path.read_text().splitlines():
+        parsed = yolo_to_pixel(line, w, h)
+        if parsed is None:
+            continue
+        class_id, box = parsed
+        if class_id >= len(classes):
+            continue
+        label = classes[class_id]
+        regions.append({
+            'label': label,
+            'box': box,
+            'recommendation': RECOMMENDATION.get(label, 'manual_review'),
+        })
 
     has_cancelled = any(r['label'] in CANCELLATION_LABELS for r in regions)
 
     return {
         'image_id': img_path.name,
         'image_size': [w, h],
+        'status': 'labeled',
         'has_cancelled_work': has_cancelled,
         'regions': regions,
     }
@@ -99,11 +109,15 @@ def format_image(img_path: Path, label_path: Path, classes: list) -> dict:
 
 def to_assignment_text(record: dict) -> str:
     """Format a record in the exact text shape the assignment specifies."""
-    lines = [
-        f"image_id: {record['image_id']}",
-        f"has_cancelled_work: {str(record['has_cancelled_work']).lower()}",
-        "regions:",
-    ]
+    lines = [f"image_id: {record['image_id']}"]
+    if record.get('status') == 'labeling_failed':
+        lines.append("status: labeling_failed")
+        lines.append("has_cancelled_work: unknown")
+        lines.append("regions: []")
+        lines.append(f"note: {record.get('note', 'labeling failed')}")
+        return '\n'.join(lines) + '\n'
+    lines.append(f"has_cancelled_work: {str(record['has_cancelled_work']).lower()}")
+    lines.append("regions:")
     if not record['regions']:
         lines.append("  []")
     else:
@@ -125,9 +139,12 @@ def main():
     print(f'Formatting {len(image_paths)} images -> {OUT_DIR}')
 
     all_records = []
+    n_labeled = 0
+    n_failed = 0
     n_with_cancel = 0
     n_with_valid = 0
     n_with_unclear = 0
+    n_clean = 0
     label_totals = {cls: 0 for cls in classes}
 
     for path in image_paths:
@@ -139,12 +156,18 @@ def main():
         (OUT_DIR / f'{path.stem}.txt').write_text(to_assignment_text(record))
 
         # counters for summary
+        if record.get('status') == 'labeling_failed':
+            n_failed += 1
+            continue
+        n_labeled += 1
         if record['has_cancelled_work']:
             n_with_cancel += 1
         if any(r['label'] == 'valid_answer' for r in record['regions']):
             n_with_valid += 1
         if any(r['label'] == 'unclear' for r in record['regions']):
             n_with_unclear += 1
+        if not record['regions']:
+            n_clean += 1
         for r in record['regions']:
             if r['label'] in label_totals:
                 label_totals[r['label']] += 1
@@ -153,12 +176,18 @@ def main():
     (OUT_DIR / 'report.json').write_text(json.dumps(all_records, indent=2))
 
     # Summary text
+    total = len(all_records)
     summary_lines = [
         '=== Assignment Output Summary ===',
-        f'Total images processed:           {len(all_records)}',
-        f'Images with cancelled work:       {n_with_cancel} ({n_with_cancel}%)',
-        f'Images with a valid_answer:       {n_with_valid} ({n_with_valid}%)',
-        f'Images with unclear regions:      {n_with_unclear}',
+        f'Total images processed:           {total}',
+        f'Successfully labeled:             {n_labeled}',
+        f'Labeling failed (manual review):  {n_failed}',
+        '',
+        'Among the successfully labeled:',
+        f'  Images with cancelled work:     {n_with_cancel}',
+        f'  Images with a valid_answer:     {n_with_valid}',
+        f'  Images with unclear regions:    {n_with_unclear}',
+        f'  Clean pages (no regions found): {n_clean}',
         '',
         'Region counts by label:',
     ]

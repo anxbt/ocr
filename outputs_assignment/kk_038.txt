@@ -1,0 +1,18 @@
+image_id: kk_038.jpg
+has_cancelled_work: true
+regions:
+  - label: crossed_out
+    box: [145, 98, 270, 135]
+    recommendation: ignore_for_grading
+  - label: valid_answer
+    box: [155, 650, 270, 685]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [155, 725, 270, 780]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [525, 725, 665, 755]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [155, 800, 270, 850]
+    recommendation: keep_as_answer

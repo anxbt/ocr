@@ -1,0 +1,29 @@
+=== kk_077.jpg : OCR diff ===
+Characters before masking: 195
+Characters after masking:  148
+Characters removed:        47
+
+Lines removed by masking (these were inside cancelled regions):
+  - [diagram: coordinate plane with plotted points and line segments showing a piecewise function]
+  - f(0) = 0.1 = (4,1)
+  - f(x) = 0.2 = 0
+  - f(h) = 0.9 = 0
+
+--- unified diff ---
+--- kk_077.jpg BEFORE masking
++++ kk_077.jpg AFTER masking
+@@ -2,3 +2,3 @@
+ 
+-[diagram: coordinate plane with plotted points and line segments showing a piecewise function]
++[diagram: coordinate plane with plotted points and line segments]
+ 
+@@ -8,6 +8,6 @@
+ 
+-f(0) = 0.1 = (4,1)
+-f(x) = 0.2 = 0
++f(0) = 0.1 = (0,1)
++
+ f(x) = -1.2 = -2
+ f(4) = 1 = 1
+-f(h) = 0.9 = 0
++f(0.9) = 0

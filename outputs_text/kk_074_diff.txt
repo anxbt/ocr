@@ -1,0 +1,61 @@
+=== kk_074.jpg : OCR diff ===
+Characters before masking: 270
+Characters after masking:  252
+Characters removed:        18
+
+Lines removed by masking (these were inside cancelled regions):
+  - In ΔABC
+  - h = h√3 m  ——  (1)
+  - In Δ CDE
+  - (1)
+  - tan 30 = h√3
+  - 80-h
+  - 80-h
+  - (ED) = 20
+  - 80-h = 3h
+  - Therefore   AB = 20√2   20h
+  - %0  206m
+  - 
+  - [diagram: triangle with angle 60° at B and 30° at C, with vertical height from A]
+
+--- unified diff ---
+--- kk_074.jpg BEFORE masking
++++ kk_074.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-In ΔABC
++In △ABC
+ then θ = AB
+@@ -10,13 +10,12 @@
+ 
+-h = h√3 m  ——  (1)
+-In Δ CDE
++h = h√3 m  ——  ①
++In △CDE
+ 
+ tan θ = DED
+-(1)
++CD
+ 
+-tan 30 = h√3
+-80-h
++[diagram: triangle with angles 60° and 30° at points B and C, with point A at top]
+ 
+ Tan 30 = h√3
+-80-h
++80 - h
+ 
+@@ -25,10 +24,8 @@
+ 20 = h
+-(ED) = 20
++ED = 20
+ 
+-80-h = 3h
++80 - h = 3h
+ 80 = 4m
+ 
+-Therefore   AB = 20√2   20h
+-%0  206m
+-
+-[diagram: triangle with angle 60° at B and 30° at C, with vertical height from A]
++Therefore   AB = 20√2   = h
++= 206 m

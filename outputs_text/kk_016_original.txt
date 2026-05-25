@@ -1,0 +1,15 @@
+7
+
+[diagram: right triangle with vertices C, A, B where angle at C is 30°, hypotenuse CB is labeled 20, and side AB is labeled h=2]
+
+set th find = h
+angle made by rope th = 30°
+
+sin θ = p/H
+
+sin 30 = h/20
+
+sin = 1/√3 = h/20
+
+√3 h = 20
+h = 20/√3 Ans

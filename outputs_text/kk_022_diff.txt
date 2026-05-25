@@ -1,0 +1,31 @@
+=== kk_022.jpg : OCR diff ===
+Characters before masking: 257
+Characters after masking:  242
+Characters removed:        15
+
+Lines removed by masking (these were inside cancelled regions):
+  - so,          a/β + β/a                              = -b/a
+  -          →    αβ + tα    →              c/a
+  -                β α
+  -          =>      -b/a          =>      -b/ac
+  -                  c/a
+  - we have    :  a   quatric  equation.
+
+--- unified diff ---
+--- kk_022.jpg BEFORE masking
++++ kk_022.jpg AFTER masking
+@@ -5,9 +5,8 @@
+ 
+-so,          a/β + β/a                              = -b/a
+-         →    αβ + tα    →              c/a
+-               β α
++so,        a/β + β/a                    = -b/a
++              →    = β + α/βα          →    c/a
+ 
+-         =>      -b/a          =>      -b/ac
+-                 c/a
++              =     -b/a                →    -b/ac
++                    c/a
+ 
+-we have    :  a   quatric  equation.
++we have    = a    quatric    equation.

@@ -1,0 +1,21 @@
+Sol
+
+[diagram: right triangle with angle 30 at point A, vertical side labeled 20m, hypotenuse labeled x, horizontal base labeled B y 20 m, with points A, B, and D marked]
+
+tan O = f                    H^2 = P^2 + B^2
+                             P^2 = 20 + B^2
+
+tan 30 = 20                  P^2 = 20 + x
+         x + y
+                             x = 90 - 60 30
+
+1/√3 = 20          Ans: x = 60√3 m
+       x + y
+
+x = 20√3  20
+          √3
+
+x = 20 x √3
+    √3    √3
+
+Ans: x = 20√3 m

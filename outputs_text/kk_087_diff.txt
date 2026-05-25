@@ -1,0 +1,53 @@
+=== kk_087.jpg : OCR diff ===
+Characters before masking: 204
+Characters after masking:  157
+Characters removed:        47
+
+Lines removed by masking (these were inside cancelled regions):
+  - i)
+  - (2a - 1)(2a - 1) . -(2a - 1)
+  - (2a - 1)(2a - 1) - (2a - 1)
+  - x = 1/2 , x = 1/2 , x = 1/2
+  - alpha = 1/2 , B = 1/2
+  - Value of x = a and B = 1/x
+  - a/B = a
+  - Value of x = a and B = 1/x
+  - 
+  - x*1 - /Bk
+  - x / Bk - 1
+
+--- unified diff ---
+--- kk_087.jpg BEFORE masking
++++ kk_087.jpg AFTER masking
+@@ -1,20 +1,20 @@
+-i)
+ 4a^2 - 4a + 1
+-(2a - 1)(2a - 1) . -(2a - 1)
+-(2a - 1)(2a - 1) - (2a - 1)
++(2a-1)(2a-1) . -(2a-1)
++(2a-1)(2a-1) . -(2a-1)
+ 
+-x = 1/2 , x = 1/2 , x = 1/2
++x = 1/2 , x = 1/2
+ 
+-alpha = 1/2 , B = 1/2
++a = 1/2    B = 1/2
+ 
+ 3.3
+-Value of x = a and B = 1/x
+ 
+-a/B = a
++Value of x = a and B = 1/k
+ 
+-Value of x = a and B = 1/x
+-
+-x*1 - /Bk
+-x / Bk - 1
++aB = c/a
+ 
+ k = 1
++
++ax1 - /ak
++x /ak - 1
++
++k = 1

@@ -1,0 +1,27 @@
+image_id: kk_056.jpg
+has_cancelled_work: true
+regions:
+  - label: crossed_out
+    box: [285, 325, 475, 355]
+    recommendation: ignore_for_grading
+  - label: valid_answer
+    box: [15, 565, 90, 595]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [140, 565, 260, 585]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 600, 260, 625]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 645, 240, 665]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 680, 240, 705]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 745, 240, 770]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [135, 820, 240, 855]
+    recommendation: keep_as_answer

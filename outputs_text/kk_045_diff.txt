@@ -1,0 +1,21 @@
+=== kk_045.jpg : OCR diff ===
+Characters before masking: 389
+Characters after masking:  286
+Characters removed:        103
+
+Lines removed by masking (these were inside cancelled regions):
+  - 
+  - [diagram: right triangle setup showing points A and E at top, B and D at bottom, with C between B and D on ground level, height h m marked, angles 60° and 30° at C, distance x from B to C, 80-x from C to D, total distance 80m marked]
+
+--- unified diff ---
+--- kk_045.jpg BEFORE masking
++++ kk_045.jpg AFTER masking
+@@ -11,2 +11,4 @@
+ 
++[diagram: two vertical structures A and E of height h m, with points B, C, D on ground, BC = x, BD = 80m, angles 60° and 30° at C]
++
+ In △ ECD
+@@ -21,3 +23 @@
+ x = 80-x/√3
+-
+-[diagram: right triangle setup showing points A and E at top, B and D at bottom, with C between B and D on ground level, height h m marked, angles 60° and 30° at C, distance x from B to C, 80-x from C to D, total distance 80m marked]

@@ -1,0 +1,45 @@
+=== kk_019.jpg : OCR diff ===
+Characters before masking: 109
+Characters after masking:  56
+Characters removed:        53
+
+Lines removed by masking (these were inside cancelled regions):
+  - x = 80-x
+  - /√3
+  - 
+  - x + x = 80
+  - √3
+  - 
+  - 2x = 80 x √3
+  - √3 x √3
+  - 
+  - 2x = 80√3
+  - 3
+  - 
+  - 80+ x = x3
+  - OR+    h = x√3
+
+--- unified diff ---
+--- kk_019.jpg BEFORE masking
++++ kk_019.jpg AFTER masking
+@@ -1,14 +1,2 @@
+-x = 80-x
+-/√3
+-
+-x + x = 80
+-√3
+-
+-2x = 80 x √3
+-√3 x √3
+-
+-2x = 80√3
+-3
+-
+-80+ x = x3
++80r x c = x3
+ 
+@@ -21,3 +9,3 @@
+ 
+-OR+    h = x√3
++OR+ h = x√3
+ 

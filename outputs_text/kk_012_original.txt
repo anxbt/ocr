@@ -1,0 +1,14 @@
+[diagram: right triangle with angle 30° at point A, horizontal base AC = 30m, vertical side BC = hm, right angle at C, point B at top right]
+
+AC = 30
+BC = hm
+
+In △ABC
+
+cos θ = B/h
+
+cos 30' = √3/2 = B/h
+
+√3/2 = 30/h
+
+√3h = 60

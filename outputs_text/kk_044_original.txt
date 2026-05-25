@@ -1,0 +1,18 @@
+2 k=+2          -2 k+2 = 0
+7c = 2/2          8 k = -2/2
+
+7
+
+[diagram: right triangle with angle 30° at C, hypotenuse = 20, vertical side h=2, points labeled B at top, A at bottom right, C at bottom left]
+
+let the find = h
+angle made by rope the = 30°
+
+sin θ = P/H
+
+sin 30 = h/20
+
+sin = 1/√3 = h/20
+
+√3 h = 20
+h = 20/√3   Ans

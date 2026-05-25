@@ -1,0 +1,6 @@
+Ans.)     AC = 30 m
+          AB let AB = h m          km
+          In  △ ABC
+          Tan θ = P/B
+
+          Tan 30' = h/30

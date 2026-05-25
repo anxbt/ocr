@@ -1,0 +1,88 @@
+Q1 n(v) = 400
+n(L) = 180
+n(m) = 275
+n(Lnm) = 95
+n(Lum) =
+n(A) + n(m) - n(Lnm) = n(Lum)
+180 + 275 - 95 = n(Lum)
+360 = n(Lum)
+Neither n(D) = n(Lum)
+= 400 - 360
+= 40
+
+Q3 (i) A = {-2,-1,0,1,2,3,4,5,6}
+ii B = {5,4,3,2,1}
+iii C = {17,71,26,62,35,53,80,6,44}
+iv D = {3,5}
+
+Q4 f(x) = |x|
+let x = 1, 2, -1, -2, 3
+
+[diagram: table with x values 1,2,-1,-2,3 and corresponding |x| values 1,2,1,2,3]
+
+[diagram: graph of f(x) = |x| showing V-shape]
+
+Domain = R
+Range = {0,∞}
+Codomain = R
+
+Q5
+[diagram: number line graph with points and arrows]
+
+Domain
+Range =
+Codomain = R
+
+f(0) = 0.1 = (0,1)
+f(0) = 0.2 = 0
+f(-0.1) = -2 = -2
+0 v = 1
+4 = 0
+
+ii g(x) = 1/(2x+1), x ≠ -1/2
+To = f(f(x)) = (2x+1)/(2x+3), x ≠ -3/2
+
+f(1/(2x+1)) = (2x+1)/(2x+3) =
+
+7 (i) f: R → R          A = {-1,0,2,4}
+Domain = codomain
+
+f(x) = x^2 + 1
+f(-1) = (-1)^2 + 1
+f(-1) = 1 + 1
+f(-1) = 2
+
+f(0) = 0^2 + 1
+f(0) = 1
+
+f(2) = 2^2 + 1
+f(2) = 4 + 1
+f(2) = 5
+
+f(4) = (4)^2 + 1
+f(4) = 16 + 1
+f(4) = 17
+
+Range = {2,1,5,17}
+
+Domain
+
+ii g: A → N → codomain          Domain A
+                                  Codomain N
+g(x) = 2x                        Range =
+
+g(1) = 2    g(10) = 20
+g(2) = 4
+g(3) = 6
+g(4) = 8
+g(5) = 10
+g(6) = 12
+g(7) = 14
+g(8) = 16
+g(9) = 18
+
+A = {x: x∈N, x≤10}
+A = {1,2,3,4,5,6,7,8,9,10}
+
+Range = {2,4,6,8,10,12,14,16,18,20}
+on {x: x∈N, 2n, A≤10}

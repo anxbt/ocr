@@ -1,0 +1,23 @@
+Sol
+
+[diagram: right triangle with angle 30 at point A, vertical side 20m, horizontal base B y 20in, hypotenuse x]
+
+tan0 = p/b                    H^2 = P^2 + B^2
+                               P^2 = 20 + B^2
+
+tan 30 = 20/(x+y)             P^2 = 20 + x
+
+                               x = 80 - 60 30
+
+(cos) 1/√3 = 20/(x+y)        Ans: x = 60√3 m
+
+x = 20√3  20/√3
+
+x = 20 x √3/√3  √3/√3
+
+Ans: x = 20√3 m
+
+07
+Sol    a/B + B/2
+
+(a+B)^2/aB = a+B/aB = aB+2/aB = -c/a     x^2+x-2

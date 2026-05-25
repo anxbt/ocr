@@ -1,0 +1,34 @@
+=== kk_030.jpg : OCR diff ===
+Characters before masking: 126
+Characters after masking:  74
+Characters removed:        52
+
+Lines removed by masking (these were inside cancelled regions):
+  - 1/sqrt(3) = h/30
+  - sqrt(3)h = 30
+  - h = 30/sqrt(3)
+  - h = 30/sqrt(3) x sqrt(3)/sqrt(3)
+  - h = 10*20sqrt(3)/2
+  - h = 10sqrt(3)     h = 10sqrt(3) m
+
+--- unified diff ---
+--- kk_030.jpg BEFORE masking
++++ kk_030.jpg AFTER masking
+@@ -1,10 +1,11 @@
+-1/sqrt(3) = h/30
++1/√3 = h/30
+ 
+-sqrt(3)h = 30
+-h = 30/sqrt(3)
++√3h = 30
++h = 30/√3
+ 
+-h = 30/sqrt(3) x sqrt(3)/sqrt(3)
++h = 30/√3 x √3/√3
+ 
+-h = 10*20sqrt(3)/2
++h = 
++3
+ 
+-h = 10sqrt(3)     h = 10sqrt(3) m
++h = 10√3     h = 10√3  m

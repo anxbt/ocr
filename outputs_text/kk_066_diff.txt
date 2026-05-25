@@ -1,0 +1,39 @@
+=== kk_066.jpg : OCR diff ===
+Characters before masking: 267
+Characters after masking:  168
+Characters removed:        99
+
+Lines removed by masking (these were inside cancelled regions):
+  - α + 1/α = B   8k   K = 1/4     2α^2 - α + 8K
+  -                   z_1                    2α + 8K
+  - i)  2x^2 - x + 8K                              K = 8/2α
+  - 2c = α        α+B = α    αB = 1/q
+  - 2α^2 - α + 8K
+  - => x^2 - αx + 1/α    => αx^2 - 2αx + 1
+
+--- unified diff ---
+--- kk_066.jpg BEFORE masking
++++ kk_066.jpg AFTER masking
+@@ -1,13 +1,16 @@
+ Q 16)
++i) 2x^2 - x + 8K
++
++α
+ 
+ αB = c/a     y
+-α + 1/α = B   8k   K = 1/4     2α^2 - α + 8K
+-                  z_1                    2α + 8K
++α + 1/α = B   8k/1   K = 1/4
+ 
+-i)  2x^2 - x + 8K                              K = 8/2α
++2α^2 - α + 8K
++2α + 8K
++K = 8/2α
+ 
+-2c = α        α+B = α    αB = 1/q
+-2α^2 - α + 8K
++α+B = α     αB = 1/α
+ 
+ x^2 - (α+B)x + αB
+-=> x^2 - αx + 1/α    => αx^2 - 2αx + 1
++=> x^2 - αx + 1/α     => αx^2 - 2αx + 1

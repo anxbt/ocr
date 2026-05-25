@@ -1,0 +1,95 @@
+=== kk_097.jpg : OCR diff ===
+Characters before masking: 1241
+Characters after masking:  1223
+Characters removed:        18
+
+Lines removed by masking (these were inside cancelled regions):
+  - n(LUm) =
+  - n(A) + n(m) - n(Lnm) = LUm)
+  - let x = 1,2,-1,-2,3
+  - [diagram: coordinate graph showing V-shape of absolute value function]
+  - [diagram: coordinate graph with step function/discrete points]
+  - Domain =
+  - Codomain =
+  - f(x) = -1.2 = -2
+  - f(x) = 1 = 1
+  - f(0) = 0.9 = 0
+  - f(x) = 1/(2x+1) , x ≠ 1/2
+  - To = f(f(x)) = (2x+1)/(2x+3) , x ≠ -3/2
+  - Z (i) f: A → R          A = {-1,0,2,4}
+  - f(0) = x^2 + 1
+  - ii g: A → N → codomain     Domain A
+  -                              Codomain N
+  - g(x) = 2x                   Range =
+  - on {x:x∈N, 2n, A≤10}
+
+--- unified diff ---
+--- kk_097.jpg BEFORE masking
++++ kk_097.jpg AFTER masking
+@@ -4,4 +4,4 @@
+ n(Lnm) = 95
+-n(LUm) =
+-n(A) + n(m) - n(Lnm) = LUm)
++n(Lum) =
++n(A) + n(m) - n(Lnm) = n(Lum)
+ 180 + 275 - 95 = n(Lum)
+@@ -18,3 +18,3 @@
+ Q4 f(x) = |x|
+-let x = 1,2,-1,-2,3
++let x = 1, 2, -1, -2, 3
+ 
+@@ -22,3 +22,3 @@
+ 
+-[diagram: coordinate graph showing V-shape of absolute value function]
++[diagram: graph of f(x) = |x| showing V-shape]
+ 
+@@ -29,7 +29,7 @@
+ Q5
+-[diagram: coordinate graph with step function/discrete points]
++[diagram: number line graph with points and arrows]
+ 
+-Domain =
++Domain
+ Range =
+-Codomain =
++Codomain = R
+ 
+@@ -37,8 +37,8 @@
+ f(0) = 0.2 = 0
+-f(x) = -1.2 = -2
+-f(x) = 1 = 1
+-f(0) = 0.9 = 0
++f(-0.1) = -2 = -2
++0 v = 1
++4 = 0
+ 
+-f(x) = 1/(2x+1) , x ≠ 1/2
+-To = f(f(x)) = (2x+1)/(2x+3) , x ≠ -3/2
++ii g(x) = 1/(2x+1), x ≠ -1/2
++To = f(f(x)) = (2x+1)/(2x+3), x ≠ -3/2
+ 
+@@ -46,3 +46,3 @@
+ 
+-Z (i) f: A → R          A = {-1,0,2,4}
++7 (i) f: R → R          A = {-1,0,2,4}
+ Domain = codomain
+@@ -54,3 +54,3 @@
+ 
+-f(0) = x^2 + 1
++f(0) = 0^2 + 1
+ f(0) = 1
+@@ -67,5 +67,7 @@
+ 
+-ii g: A → N → codomain     Domain A
+-                             Codomain N
+-g(x) = 2x                   Range =
++Domain
++
++ii g: A → N → codomain          Domain A
++                                  Codomain N
++g(x) = 2x                        Range =
+ 
+@@ -85,2 +87,2 @@
+ Range = {2,4,6,8,10,12,14,16,18,20}
+-on {x:x∈N, 2n, A≤10}
++on {x: x∈N, 2n, A≤10}

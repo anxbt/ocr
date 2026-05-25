@@ -1,0 +1,12 @@
+7
+
+a & β are Two zeroes
+find :- a/β + β/a
+
+so,        a/β + β/a                    = -b/a
+              →    = β + α/βα          →    c/a
+
+              =     -b/a                →    -b/ac
+                    c/a
+
+we have    = a    quatric    equation.

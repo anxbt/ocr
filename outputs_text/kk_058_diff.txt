@@ -1,0 +1,22 @@
+=== kk_058.jpg : OCR diff ===
+Characters before masking: 209
+Characters after masking:  193
+Characters removed:        16
+
+Lines removed by masking (these were inside cancelled regions):
+  - 2 p(y) = 2y^2 + 7y + 5
+  - = (2y+5)(y+1)
+
+--- unified diff ---
+--- kk_058.jpg BEFORE masking
++++ kk_058.jpg AFTER masking
+@@ -4,6 +4,7 @@
+ 
+-2 p(y) = 2y^2 + 7y + 5
++2 p(
++
+ p(y) = 2y^2 + 2y + 5y + 5
+ p(y) = 2y(y+1) + 5(y + 1)
+-= (2y+5)(y+1)
++= y (2y+5)(y+1)
+ y = -5/2 , -1

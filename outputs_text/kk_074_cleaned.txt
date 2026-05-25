@@ -1,0 +1,31 @@
+In △ABC
+then θ = AB
+BC
+
+tan 60 = h
+h
+
+√3 = h
+1    h
+
+h = h√3 m  ——  ①
+In △CDE
+
+tan θ = DED
+CD
+
+[diagram: triangle with angles 60° and 30° at points B and C, with point A at top]
+
+Tan 30 = h√3
+80 - h
+
+80/4 = h
+
+20 = h
+ED = 20
+
+80 - h = 3h
+80 = 4m
+
+Therefore   AB = 20√2   = h
+= 206 m

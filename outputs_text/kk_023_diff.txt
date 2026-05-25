@@ -1,0 +1,29 @@
+=== kk_023.jpg : OCR diff ===
+Characters before masking: 186
+Characters after masking:  193
+Characters removed:        -7
+
+Lines removed by masking (these were inside cancelled regions):
+  - So    a =    n^2   1
+  -       b =    n    1          put   value   according
+  -       c =         2
+  -                         -b        =>    -1
+  -                         ca               2
+
+--- unified diff ---
+--- kk_023.jpg BEFORE masking
++++ kk_023.jpg AFTER masking
+@@ -2,8 +2,8 @@
+ 
+-So    a =    n^2   1
+-      b =    n    1          put   value   according
+-      c =         2
++So     a =    n^2   1
++       b =    n     1          put   value   according
++       c =          2
+ 
+ 
+-                        -b        =>    -1
+-                        ca               2
++                         -b        =>    -1
++                         ca               2

@@ -1,0 +1,5 @@
+In image 4, the OCR extraction is totally perfect, but the DIC claim is totally wrong. Also in 004, the whole thing is masked, so the green value should be empty, but it has some values in it.
+
+Sometimes the original logo is actually good. It had a lot of difficulties, but it worked quite well. It is also detecting the diagrams pretty well.
+
+In K10, it has pasted the OCR as it is. I don’t think it has tried to find any new semantic relation between these. The cleaning is also pretty good sometimes.

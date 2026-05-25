@@ -1,0 +1,66 @@
+=== kk_038.jpg : OCR diff ===
+Characters before masking: 295
+Characters after masking:  334
+Characters removed:        -39
+
+Lines removed by masking (these were inside cancelled regions):
+  - 85 = √3/2          sin θ = P/H          30/3 x √5
+  - 30/y     60/8 + √8y          30/√3 + 60/√3     => 10√3
+  - 60√3                    => 30+60/√3                    sino
+  - [diagram: right triangle with sides labeled H, 20m, 30l, and angle 7]
+  - sin θ = P/H
+  - sin θ = 30
+  - sin θ = 1/2          sin θ = 10
+  - sin θ = 20/2
+
+--- unified diff ---
+--- kk_038.jpg BEFORE masking
++++ kk_038.jpg AFTER masking
+@@ -1,15 +1,39 @@
+-85 = √3/2          sin θ = P/H          30/3 x √5
++r2/2
+ 
+-30/y     60/8 + √8y          30/√3 + 60/√3     => 10√3
++30/y     60/8 + r8y     30/r3 + 60/r3     => 10r3
+ 
+-60√3                    => 30+60/√3                    sino
++60r3          =>     30+60/r3
+ 
+-[diagram: right triangle with sides labeled H, 20m, 30l, and angle 7]
++sin 0 = P/H          30/3 x r5
+ 
+-sin θ = P/H
++20/r3 + 60/r3     => 10r3
+ 
+-sin θ = 30
++sino:
+ 
+-sin θ = 1/2          sin θ = 10
++sin 1/2
+ 
+-sin θ = 20/2
++sin 8/.2
++
++[diagram: right triangle with sides labeled H, 20m, 30l, and angle T]
++
++sin 0 = P/H
++
++sin 0 = 30
++
++sin 0 = 1/2          sin 0 = 10
++
++sin 0 = 20/2
++
++SCT
++PBo
++HHB
++
++Tano:
++
++12/(26)
++
++22(x+3)
++2x+1
++x[1+
++x+1
++x+1=0

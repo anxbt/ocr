@@ -1,0 +1,62 @@
+=== kk_046.jpg : OCR diff ===
+Characters before masking: 318
+Characters after masking:  223
+Characters removed:        95
+
+Lines removed by masking (these were inside cancelled regions):
+  - Exam Date & Day: 21/26 - Saturday   Exam Room No.: 305
+  - ae = 80 - x
+  -       √3
+  - 
+  - ae + x = 80
+  -          √3
+  - 
+  - 2x = 80 x √3
+  -      √3 x √3
+  - 
+  - 2x = 80√3
+  -       3
+  - 
+  - 80 + x = x3
+  - 
+  - 
+  - x = 80/20
+  -      4
+  - 
+  -        h = 20√3 m
+
+--- unified diff ---
+--- kk_046.jpg BEFORE masking
++++ kk_046.jpg AFTER masking
+@@ -3,27 +3,11 @@
+ Subject: Maths
+-Exam Date & Day: 21/26 - Saturday   Exam Room No.: 305
++Exam Date & Day: 21/5/26 - Saturday   Exam Room No.: 305
+ Supplementary Sheet No.: 1
+ 
+-ae = 80 - x
+-      √3
+-
+-ae + x = 80
+-         √3
+-
+-2x = 80 x √3
+-     √3 x √3
+-
+-2x = 80√3
+-      3
+-
+-80 + x = x3
+-
++80+x = x3
+ 80 = 4x
+-
+-x = 80/20
+-     4
++x = 80/4
+ 
+ x = 20m
+-
+ OR+   h = x√3
+-       h = 20√3 m
++h = 20√3 m

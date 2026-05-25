@@ -1,0 +1,20 @@
+Sol
+
+[diagram: right triangle with angle 30° at point A, vertical side 20m, horizontal side labeled B y 20in, hypotenuse labeled x, with point b at top right]
+
+tan θ = p/b                    H² = P² + B²
+                               P² = 20 + B²
+tan 30 = 20/(x+y)             P² = 20 + x
+                               x = 80 - 60 30
+(tan) 1/√3 = 20/(x+y)        Ans: x = 60√3 m
+
+x = 20√3 · 20/√3
+
+x = 20 × √3/√3 · √3
+
+Ans: x = 20√3 m
+
+07
+Sol    a/B + B/2
+
+(a+B)² = a+B/aB = aB+2/aB = -c/a     x²+x-2

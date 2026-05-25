@@ -1,0 +1,27 @@
+=== kk_069.jpg : OCR diff ===
+Characters before masking: 303
+Characters after masking:  299
+Characters removed:        4
+
+Lines removed by masking (these were inside cancelled regions):
+  -      α                  β
+  -      α + β = -b/a            α β = c/a
+  -      -2 + 2/3 = 2/3          -2 x 2/3 = 2/3
+  -      3 = 2/3                 -4/3 = 2/3
+
+--- unified diff ---
+--- kk_069.jpg BEFORE masking
++++ kk_069.jpg AFTER masking
+@@ -8,8 +8,8 @@
+      x = -2             x = 2/3
+-     α                  β
++     α                  B
+ 
+-     α + β = -b/a            α β = c/a
++     α + B = - b/a          α B = c/a
+ 
+-     -2 + 2/3 = 2/3          -2 x 2/3 = 2/3
++     -2 + 2/3 = 2/3         -2 x 2/3 = 2/3
+ 
+-     3 = 2/3                 -4/3 = 2/3
++     3 = 2/3               -4/3 = 2/3

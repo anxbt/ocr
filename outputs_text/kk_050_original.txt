@@ -1,0 +1,20 @@
+Name of Student's: Swati Class & Section: X10CBU Reg. No.: 3241109
+Subject: Math Exam Date & Day: 08/05 Saturday Exam Room No.: 213
+Supplementary Sheet No.: (2) Signature of Student's
+
+n^2 + n - 2
+
+So   a = n^2  1
+     b =  n  1          put value according
+     c =     2
+
+                    -b          =>    -1
+                    ca                 2
+
+8   we have eq^n
+              P(n) = 6n^2 - 3 - 7n
+         we know that
+                         n^2 - n - 1
+    So, we will change the equation
+
+                    6n^2 - 7n - 3

@@ -1,0 +1,60 @@
+=== kk_093.jpg : OCR diff ===
+Characters before masking: 194
+Characters after masking:  183
+Characters removed:        11
+
+Lines removed by masking (these were inside cancelled regions):
+  - tan 30 = P/B  20/a√3
+  - ton = 30/a√3
+  - 
+  - ton = 30^10/B,
+  - 
+  - b = 10m  Ans
+  - 
+  - 20×3
+  - 60
+
+--- unified diff ---
+--- kk_093.jpg BEFORE masking
++++ kk_093.jpg AFTER masking
+@@ -8,3 +8,5 @@
+ 
+-tan 30 = P/B  20/a√3
++ta1 =
++
++√30
+ 
+@@ -12,12 +14,7 @@
+ 
++20×3
++60
++
+ ton = 20√3/a√3
+ 
+-ton = 30/a√3
+-
+-ton = 30^10/B,
+-
+-b = 10m  Ans
+-
+-20×3
+-60
+ = 20
+@@ -25,6 +22,13 @@
+ 60
++
++tan = 30/a√3
++
+ 3.0
+ 2)60
++
++tan = 30^10/a1
++
+ -6
+ 0
++×s
+ 2)30
+@@ -32 +36,3 @@
+ 1
++
++b = 10m Ans

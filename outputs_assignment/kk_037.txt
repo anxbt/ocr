@@ -1,0 +1,15 @@
+image_id: kk_037.jpg
+has_cancelled_work: false
+regions:
+  - label: valid_answer
+    box: [125, 565, 295, 605]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [130, 645, 200, 675]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [467, 715, 948, 755]
+    recommendation: keep_as_answer
+  - label: valid_answer
+    box: [500, 790, 850, 840]
+    recommendation: keep_as_answer

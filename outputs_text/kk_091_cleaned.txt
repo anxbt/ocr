@@ -1,0 +1,49 @@
+(Section - Q)
+
+6. 3/5 and 4/5 four rational numbers are:-
+
+3×6     4×6
+5×6     5×6
+
+18        24
+= 30      30
+
+four rational numbers are-
+18/30, 19/30, 20/30, 21/30, 22/30.
+
+7. value of k
+given 0 = 2u + 3y = k
+
+u = 2        2(2) + 3(1) = k
+y = 1
+              4 + 3 = k
+              K = 7
+
+8. 0.001
+
+→ next page
+
+= let u = 10^3
+multiply both side by = 0.001001001
+= 10^3      = k = 1.001001
+u = 001
+899 - 001
+1
+
+p/q = 1/999 (In the p/q form)
+
+(Section - C)
+
+9. (i) Three solutions of u + 2y = 8
+
+• let u = 0
+u(0) + 2y = 8
+
+y = 0 + 2 = 8
+2y = 2 = 8
+2y = 8
+y = 4
+
+So, the solution of this equation is (0, 4)
+
+let u = 1

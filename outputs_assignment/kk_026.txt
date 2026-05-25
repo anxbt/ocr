@@ -1,0 +1,15 @@
+image_id: kk_026.jpg
+has_cancelled_work: true
+regions:
+  - label: crossed_out
+    box: [320, 560, 390, 610]
+    recommendation: ignore_for_grading
+  - label: crossed_out
+    box: [470, 560, 520, 610]
+    recommendation: ignore_for_grading
+  - label: crossed_out
+    box: [320, 620, 360, 670]
+    recommendation: ignore_for_grading
+  - label: valid_answer
+    box: [370, 650, 400, 670]
+    recommendation: keep_as_answer

@@ -1,0 +1,43 @@
+=== kk_092.jpg : OCR diff ===
+Characters before masking: 528
+Characters after masking:  599
+Characters removed:        -71
+
+Lines removed by masking (these were inside cancelled regions):
+  - [diagram: triangle ABC with angle 30° at B, height 20m marked as P at C, point A at top]
+  - a = 1  b = 1  c = -2
+  - 
+  - x^2 + x - 2     x^2 - 3x + x - 2     x^2 - 2x + x - 2
+  - x(x - 2)(                x(x-2)(1(x-2)
+  -                           (x+1)(x-2)
+  - 
+  - a = 1      a + B  =  1  + -2
+  - b = -1     B a       -2    1
+  -            -2 + 4  =  2 = 1
+  -                 2       x
+
+--- unified diff ---
+--- kk_092.jpg BEFORE masking
++++ kk_092.jpg AFTER masking
+@@ -3,3 +3,3 @@
+ 
+-[diagram: triangle ABC with angle 30° at B, height 20m marked as P at C, point A at top]
++[diagram: triangle ABC with angle 30° at B, height 20m marked as P on right side, point A at top]
+ 
+@@ -21,11 +21,6 @@
+ 
+-a = 1  b = 1  c = -2
+-
+-x^2 + x - 2     x^2 - 3x + x - 2     x^2 - 2x + x - 2
+-x(x - 2)(                x(x-2)(1(x-2)
+-                          (x+1)(x-2)
+-
+-a = 1      a + B  =  1  + -2
+-b = -1     B a       -2    1
+-           -2 + 4  =  2 = 1
+-                2       x
++a = 1  b = 1  c = -2                    a = 1      a + B  =  1  + -2
++                                          b = -1     B a       -2    1
++   -1(x-1-2)   x^2 - 3x+x-2   x^2-2x+x-2
++   x(x-2)(                     x(x-2)(1(x-2)          -2  +4  =  2  = 1
++                                (x+1)(x-2)              2          x

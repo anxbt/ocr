@@ -1,0 +1,29 @@
+=== kk_026.jpg : OCR diff ===
+Characters before masking: 268
+Characters after masking:  246
+Characters removed:        22
+
+Lines removed by masking (these were inside cancelled regions):
+  - a/B + B/a => a^2 + B^2 / Ba     (a+B) = a^2+B^2 = (a+B)^2 - 4aB
+  - = -1/        -1
+  -   1      =>   2
+  -   -2
+  -   1
+
+--- unified diff ---
+--- kk_026.jpg BEFORE masking
++++ kk_026.jpg AFTER masking
+@@ -4,3 +4,3 @@
+ 
+-a/B + B/a => a^2 + B^2 / Ba     (a+B) = a^2+B^2 = (a+B)^2 - 4aB
++a/B + B/a => a^2 + B^2 / Ba     (a+B) =     a^2 + B^2 = (a+B)^2 - 4aB
+ 
+@@ -15,5 +15,4 @@
+ 
+-= -1/        -1
+-  1      =>   2
+-  -2
+-  1
++= -1/2
++
++2/1

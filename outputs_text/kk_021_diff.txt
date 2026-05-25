@@ -1,0 +1,23 @@
+=== kk_021.jpg : OCR diff ===
+Characters before masking: 78
+Characters after masking:  74
+Characters removed:        4
+
+Lines removed by masking (these were inside cancelled regions):
+  - 20/3 * 13/3 = H
+  - 10/3 = H
+  - The height of the tower is 10/3
+
+--- unified diff ---
+--- kk_021.jpg BEFORE masking
++++ kk_021.jpg AFTER masking
+@@ -4,6 +4,6 @@
+ 
+-20/3 * 13/3 = H
++30*13/3 = H
+ 
+-10/3 = H
++10(3 = H
+ 
+-The height of the tower is 10/3
++The height of the tower is 10(3

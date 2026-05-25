@@ -1,0 +1,9 @@
+As 7 divides both a and b, they are not co-prime which contradicts our assumption.
+∴ Hence , √7 is irrational.
+
+So, if √7 is not rational,
+in √7 = a-5b
+6b
+
+this contradicts our assumption.
+∴ 5+ 6√7 is irrational.

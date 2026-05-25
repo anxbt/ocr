@@ -1,0 +1,28 @@
+1. n(l) = 180          n[U] = 700.
+n(M) = 275
+n(LnM) = 95
+n(LUM) = n(l) + n(M) - n(LnM)
+n(LUM) = 180 + 275 - 95
+n(LUM) = 18 + 180 = [360]
+
+n[LUM]' = n[U] - n[LUM]
+= 700 - 360 = 340.
+
+=> 340 student are drinking neither limca nor miranda.
+
+2. 500/x = 5n/6 = 30.
+
+(d) 30.
+
+3.(i) {-2, -1, 0, 1, 2, 3, 4, 5, 6}     (ii) {08, 17, 26, 35, 44, 53, 62, 71, 80}
+
+(iii) {1, 2, 3, 4, 5}     (iv) {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30}
+
+(4).
+[diagram: graph of y = |x| with V-shape, axes labeled from -4 to 4]
+domain = R
+coDomain = R
+Range number = Positive Real Number.
+
+[diagram: graph of y = [x] (floor function) with step function plotted on coordinate axes]
+y = [x]

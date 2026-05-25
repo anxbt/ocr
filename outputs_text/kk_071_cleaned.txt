@@ -1,0 +1,10 @@
+[K = 7]
+
+8. 0.001
+
+→ next page
+
+[y = 4]
+So, the solution of this equation is (0, 4)
+
+det = 4 = 1

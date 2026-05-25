@@ -1,0 +1,21 @@
+=== kk_044.jpg : OCR diff ===
+Characters before masking: 307
+Characters after masking:  305
+Characters removed:        2
+
+Lines removed by masking (these were inside cancelled regions):
+  - 2 k=+2          -2 k+2 = 0
+  - let the find = h
+
+--- unified diff ---
+--- kk_044.jpg BEFORE masking
++++ kk_044.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-2 k=+2          -2 k+2 = 0
++2 k=+2          -2 k+2 =
+ 7c = 2/2          8 k = -2/2
+@@ -7,3 +7,3 @@
+ 
+-let the find = h
++Set the find = h
+ angle made by rope the = 30°

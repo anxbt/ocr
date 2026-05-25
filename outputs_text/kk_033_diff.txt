@@ -1,0 +1,29 @@
+=== kk_033.jpg : OCR diff ===
+Characters before masking: 265
+Characters after masking:  282
+Characters removed:        -17
+
+Lines removed by masking (these were inside cancelled regions):
+  - 4
+  - [diagram: triangle with vertices labeled A, B, and a top point labeled 'a', with a center point C, distances x and d marked, charges Q at various vertices]
+  - F/AB = 1x6^9 x Qq / (x^2 + d^2)^2
+  - A/CB = 1x10^9 x Qq / (x^2+d^2/2)^2
+
+--- unified diff ---
+--- kk_033.jpg BEFORE masking
++++ kk_033.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-4
++a
+ b C
+@@ -7,7 +7,7 @@
+ 
+-[diagram: triangle with vertices labeled A, B, and a top point labeled 'a', with a center point C, distances x and d marked, charges Q at various vertices]
++[diagram: triangle with vertices labeled A, B, C, with charges Q at A and Q at B, point C at top labeled 'a', point at center labeled 'c' and 'd', distances x and d marked]
+ 
+-F/AB = 1x6^9 x Qq / (x^2 + d^2)^2
++F_AB = 1x6^9 x Qq / (x^2 + d^2)^2
+ 
+-A/CB = 1x10^9 x Qq / (x^2+d^2/2)^2
++A_CB = 1x10^9 x Qq / (x^2+d^2/2)^2
+ 

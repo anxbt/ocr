@@ -1,0 +1,37 @@
+=== kk_037.jpg : OCR diff ===
+Characters before masking: 359
+Characters after masking:  356
+Characters removed:        3
+
+Lines removed by masking (these were inside cancelled regions):
+  - Class & Section: X10AB1     Reg. No.: 3251130
+  - Exam Room No.: 306     Subject: math
+  - Exam Date: 2/5/26     Exam Day: saturday.
+  - Session: 20 26 - 2027.
+  - 3. (A) 30√3 m
+  - Tan θ = 1/√3 = 30/√3
+
+--- unified diff ---
+--- kk_037.jpg BEFORE masking
++++ kk_037.jpg AFTER masking
+@@ -2,7 +2,7 @@
+ Name of Student's: ABHISHEK
+-Class & Section: X10AB1     Reg. No.: 3251130
+-Exam Room No.: 306     Subject: math
+-Exam Date: 2/5/26     Exam Day: saturday.
++Class & Section: X10RBI Reg. No.: 3251130
++Exam Room No.: 306 Subject: math
++Exam Date: 2/5/26 Exam Day: saturday.
+ Abhishok
+-Session: 20 26 - 2027.
++Session: 20 26 -2027.
+ 
+@@ -12,3 +12,3 @@
+ 
+-3. (A) 30√3 m
++3. (A) 30 /3 m
+ 
+@@ -20,2 +20,2 @@
+ 
+-Tan θ = 1/√3 = 30/√3
++Tan θ = 1 0 / 1/3 = 30 2 / /3

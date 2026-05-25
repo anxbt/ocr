@@ -1,0 +1,36 @@
+=== kk_034.jpg : OCR diff ===
+Characters before masking: 121
+Characters after masking:  72
+Characters removed:        49
+
+Lines removed by masking (these were inside cancelled regions):
+  - = 6x^2 - 3x - 4x - 3
+  - = 3x(2x - 1) - 1(4x - 3)
+  - 3| 9
+  - 3| 3
+  -    1
+  - 3| 9
+  - 7| 3
+
+--- unified diff ---
+--- kk_034.jpg BEFORE masking
++++ kk_034.jpg AFTER masking
+@@ -2,4 +2,3 @@
+ => p(x) = 6x^2 - 7x - 3
+-= 6x^2 - 3x - 4x - 3
+-= 3x(2x - 1) - 1(4x - 3)
++
+ =>
+@@ -7,7 +6,7 @@
+ 2|18
+-3| 9
+-3| 3
+-   1
++3|9
++3|3
++ |1
+ 
+-3| 9
+-7| 3
++3|9
++7|3

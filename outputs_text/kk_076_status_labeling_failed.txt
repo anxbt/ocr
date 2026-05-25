@@ -1,0 +1,4 @@
+image_id: kk_076.jpg
+status: labeling_failed
+note: VLM cancellation labeling did not produce a result for this image
+      so we cannot perform masked OCR. Manual review required.

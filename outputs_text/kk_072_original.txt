@@ -1,0 +1,18 @@
+Ans 6 - height of tower = 20m
+angle of elevation = 30°
+
+In △ ABC
+tanθ = P
+B
+
+tan 30° = 20
+x
+
+1 = 20
+√3    x
+
+x = 20 √3 m An
+
+Hence, Height of tower is 20√3 m
+
+[diagram: right triangle with angle 30° at B, height 20m labeled as P on vertical side AC, horizontal base BC labeled x, with point B marked]

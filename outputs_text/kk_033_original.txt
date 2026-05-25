@@ -1,0 +1,14 @@
+4
+b C
+5
+b
+
+13
+
+[diagram: triangle with vertices labeled A, B, and a top point labeled 'a', with a center point C, distances x and d marked, charges Q at various vertices]
+
+F/AB = 1x6^9 x Qq / (x^2 + d^2)^2
+
+A/CB = 1x10^9 x Qq / (x^2+d^2/2)^2
+
+= 2( 9x10^9 x Q q / (x^2+d^2/2)^2 )

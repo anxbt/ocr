@@ -1,0 +1,15 @@
+0.5
+
+[diagram: right triangle with vertex A at top, B at bottom left, C at bottom right, height labeled H m on vertical side AB, base labeled 30 m on BC, angle of 30 at C]
+
+Let: AB = Height = H m
+BC = Base = 30 m
+
+Elevation angle = 30'
+Find height = ?
+
+∴ tan 30' = P/B
+
+=) tan 30 = P/B
+
+=) tan 1/r3 = H/30

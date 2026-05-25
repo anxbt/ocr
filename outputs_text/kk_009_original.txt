@@ -1,0 +1,5 @@
+elevation angle is = 30° = p/B
+
+[diagram: right triangle with height 20m and base angle 20°]
+
+Tan θ = 10/13 = 302/13

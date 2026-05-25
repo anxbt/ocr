@@ -1,0 +1,10 @@
+=== kk_053.jpg : OCR diff ===
+Characters before masking: 230
+Characters after masking:  230
+Characters removed:        0
+
+Lines removed by masking (these were inside cancelled regions):
+  (none - the original OCR already excluded cancelled content)
+
+--- unified diff ---
+(identical)

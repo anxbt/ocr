@@ -1,0 +1,20 @@
+Examination Name: BRPT
+Name of Student's: Abhijeet
+Class & Section: 2 RB-1 Reg. No.: 3261123
+Exam Room No.: 2 & 306 Subject: Math
+Exam Date: 2-05-26 Exam Day: Sat Saturday
+
+Ans1.) (a) 45'
+
+2 Ans.) (b) 1, -1
+A13.) 2(d) 15√3 m
+Ans4.) (b) -10
+
+Ans5.) AC = 30m
+AB let AB = hm
+In △ ABC
+Tan o = P/B
+
+[diagram: right triangle with B at top, A at bottom left, C at bottom right, angle at C marked as 30', AC = 30m]
+
+Tan 30' = h/30

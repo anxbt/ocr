@@ -1,0 +1,29 @@
+=== kk_029.jpg : OCR diff ===
+Characters before masking: 120
+Characters after masking:  118
+Characters removed:        2
+
+Lines removed by masking (these were inside cancelled regions):
+  - Ans.)     AC = 30 m
+  -           AB let AB = h m          km
+  -           In  △ ABC
+  -           Tan θ = P/B
+  -           Tan 30' = h/30
+
+--- unified diff ---
+--- kk_029.jpg BEFORE masking
++++ kk_029.jpg AFTER masking
+@@ -1,6 +1,8 @@
+-Ans.)     AC = 30 m
+-          AB let AB = h m          km
+-          In  △ ABC
+-          Tan θ = P/B
++Ans.)
+ 
+-          Tan 30' = h/30
++In △ ABC
++Tan θ = P/B
++
++Tan 30' = h/30
++
++[diagram: right triangle ABC with height h (km), base AC = 30 m, angle 30° at C]

@@ -1,0 +1,67 @@
+=== kk_091.jpg : OCR diff ===
+Characters before masking: 596
+Characters after masking:  569
+Characters removed:        27
+
+Lines removed by masking (these were inside cancelled regions):
+  - (Section - C)
+  - 3 x 6     4 x 6
+  - 5 x 6     5 x 6
+  - 18/30 , 19/30 , 20/30 , 21/30 , 22/30 .
+  -              [K = 7]
+  - -> next page
+  -               u = 001
+  -     1
+  - 9 y = 0 + 2 = 8
+  - [y = 4]
+
+--- unified diff ---
+--- kk_091.jpg BEFORE masking
++++ kk_091.jpg AFTER masking
+@@ -1,2 +1,2 @@
+-(Section - C)
++(Section - Q)
+ 
+@@ -4,10 +4,10 @@
+ 
+-3 x 6     4 x 6
+-5 x 6     5 x 6
++3×6     4×6
++5×6     5×6
+ 
+ 18        24
+--- 30     30
++= 30      30
+ 
+ four rational numbers are-
+-18/30 , 19/30 , 20/30 , 21/30 , 22/30 .
++18/30, 19/30, 20/30, 21/30, 22/30.
+ 
+@@ -19,3 +19,3 @@
+               4 + 3 = k
+-             [K = 7]
++              K = 7
+ 
+@@ -23,3 +23,3 @@
+ 
+--> next page
++→ next page
+ 
+@@ -28,5 +28,5 @@
+ = 10^3      = k = 1.001001
+-              u = 001
++u = 001
+ 899 - 001
+-    1
++1
+ 
+@@ -41,5 +41,7 @@
+ 
+-9 y = 0 + 2 = 8
++y = 0 + 2 = 8
++2y = 2 = 8
+ 2y = 8
+-[y = 4]
++y = 4
++
+ So, the solution of this equation is (0, 4)

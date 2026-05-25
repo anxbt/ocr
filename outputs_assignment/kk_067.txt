@@ -1,0 +1,9 @@
+image_id: kk_067.jpg
+has_cancelled_work: true
+regions:
+  - label: valid_answer
+    box: [80, 495, 157, 585]
+    recommendation: keep_as_answer
+  - label: crossed_out
+    box: [80, 300, 170, 360]
+    recommendation: ignore_for_grading

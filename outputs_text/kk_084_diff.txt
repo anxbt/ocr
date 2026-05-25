@@ -1,0 +1,48 @@
+=== kk_084.jpg : OCR diff ===
+Characters before masking: 293
+Characters after masking:  333
+Characters removed:        -40
+
+Lines removed by masking (these were inside cancelled regions):
+  - Class & Section: N10CB2 Reg. No.: 3250982
+  - Exam Room No.: 207 Subject: Maths
+  - Exam Date: 02/05/2026 Exam Day: Saturday
+  - Total Supplementary Copies Used: 1 Signature of Student's: Sisodiya
+  - 1 5m
+  - 2 straight line
+  - 3 60°
+  - 4 60° ->
+  - 5 (d)
+
+--- unified diff ---
+--- kk_084.jpg BEFORE masking
++++ kk_084.jpg AFTER masking
+@@ -2,6 +2,8 @@
+ Name of Student's: Hitendra Singh Sisodiya
+-Class & Section: N10CB2 Reg. No.: 3250982
+-Exam Room No.: 207 Subject: Maths
+-Exam Date: 02/05/2026 Exam Day: Saturday
+-Total Supplementary Copies Used: 1 Signature of Student's: Sisodiya
++Class & Section: N10CB2    Reg. No.: 3250982
++Exam Room No.: 207    Subject: Maths
++Exam Date: 02/05/2026    Exam Day: Saturday
++Total Supplementary Copies Used: 1    Signature of Student's: Sisodiya
++
++Session: 2026-2027
+ 
+@@ -9,10 +11,10 @@
+ 
+-1 5m
++1   5m
+ 
+-2 straight line
++2   straight line
+ 
+-3 60°
++3   60°
+ 
+-4 60° ->
++4   60° ->
+ 
+-5 (d)
++5   (d)
