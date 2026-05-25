@@ -1,0 +1,46 @@
+{
+  "id": "gen-1779637261-yfVdu7iZEfVA6dm9No2b",
+  "object": "chat.completion",
+  "created": 1779637261,
+  "model": "qwen/qwen2.5-vl-72b-instruct",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"regions\": [\n    {\"class\": \"scribble\", \"bbox\": [50, 55, 100, 80]},\n    {\"class\": \"final_answer\", \"bbox\": [718, 155, 810, 180]}\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 710,
+    "completion_tokens": 69,
+    "total_tokens": 779,
+    "cost": 0.0004898,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 368,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0004898,
+      "upstream_inference_prompt_cost": 0.0004208,
+      "upstream_inference_completions_cost": 6.9e-05
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

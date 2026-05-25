@@ -1,0 +1,46 @@
+{
+  "id": "gen-1779682208-DpCyVRNGFzOaBTaTyeIa",
+  "object": "chat.completion",
+  "created": 1779682208,
+  "model": "qwen/qwen2.5-vl-72b-instruct",
+  "provider": "Nebius",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"regions\": [\n    {\"class\": \"crossed_out\", \"bbox\": [150, 370, 240, 410]},\n    {\"class\": \"crossed_out\", \"bbox\": [250, 370, 380, 420]},\n    {\"class\": \"valid_answer\", \"bbox\": [130, 770, 370, 820]}\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1964,
+    "completion_tokens": 105,
+    "total_tokens": 2069,
+    "cost": 0.00056975,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00056975,
+      "upstream_inference_prompt_cost": 0.000491,
+      "upstream_inference_completions_cost": 7.875e-05
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

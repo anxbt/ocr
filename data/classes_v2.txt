@@ -1,0 +1,6 @@
+crossed_out
+cancelled_work
+scribbled_out
+overwritten
+unclear
+valid_answer
