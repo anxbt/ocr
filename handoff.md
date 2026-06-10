@@ -1,99 +1,136 @@
-# Handoff — Exam OCR Pipeline / Scribble Detector
+# Handoff — Exam OCR Pipeline / Crossed-Out Detection
 
-**Date:** 2026-05-24
+**Last refreshed:** 2026-05-25 (post terminal-history-loss recovery)
 **Working dir:** `/Users/rishav/Desktop/exam-ocr-pipeline/`
-**Conda env:** `examocr` (Python 3.10, all deps installed)
+**Conda env:** `examocr` (Python 3.10, OpenCV + Ultralytics + requests installed)
 **Sample dataset:** `/Users/rishav/Desktop/ocr/crossed_out_handwriting_dataset/images/` (100 JPGs)
+**Origin session:** `e2144eb7`
 
 ---
 
-## 1. Goal
+## 1. Goal (from `Handwriting_Scratch_Problem_Statement.md`)
 
-Build a pipeline that takes photos of handwritten exam answer sheets and:
-
-1. **Detects and removes scribbles / cross-outs** ← *current focus*
-2. Runs Tesseract OCR on the cleaned text
-3. Semantically matches transcribed answers against a teacher's answer-key PDF using sentence-transformer embeddings
-4. Exposes the pipeline as a FastAPI service (with Celery + Redis for async processing)
-
-Everything downstream of scribble detection is stubbed in `src/`. **The scribble detector is the gating problem** — without reliable detection of what to remove, the rest of the pipeline has nothing to operate on.
+Given a handwritten exam page, identify regions containing crossed-out / cancelled / scribbled / overwritten work so that an OCR-based grading pipeline can ignore them. Output the regions in the assignment's specified schema (image_id, has_cancelled_work, regions[], per-region recommendation).
 
 ---
 
-## 2. Current state
+## 2. Working pipeline — the Sonnet OCR path
 
-- **V1 baseline** (`notebooks/02_baseline_detector.ipynb`) — sliding-window ink-density detector (40×40 windows, threshold 0.4). Ran on all 100 images. Outputs at `outputs/`. Result: **26/100 flagged**, 74 missed.
-- **V2 detector** (`notebooks/03_detector_v2.ipynb`) — V1 + horizontal-line strip + top-8% header mask + Hough line-crossing feature + AND/OR combination logic + aspect-ratio underline filter. Ran on all 100 images. Outputs at `outputs_v2/`. Result: **73/100 flagged**, but user inspection shows many of those are false positives on legitimate content (see § 4).
-- **Plan file** at `/Users/rishav/.claude/plans/witty-rolling-sonnet.md` — V2 design plan, now superseded by the pivot decision.
-- **Decision pending:** pivot from heuristic CV to a VLM-based detector. Awaiting user to fund OpenRouter ($2) so we can A/B-test 3–4 VLMs on the same 8 representative images.
+This is the **main deliverable**. It runs end-to-end and the user has confirmed it is "quite accurate."
 
-Production stubs exist (`src/preprocessing/scribble_removal.py`, `src/ocr/transcribe.py`, `src/matching/semantic_match.py`, `src/api/main.py`) but are not the focus until the detector is reliable.
+```
+        100 JPG exam pages
+                │
+                ▼
+    [scripts/label_with_qwen_v2.py]
+    Qwen 2.5-VL-72B (OpenRouter)
+    6-class bbox labels
+                │
+                ▼
+       data/labels_v2/*.txt   (96 of 100 succeed)
+                │
+                ├──────────────────────────────────┐
+                │                                  │
+                ▼                                  ▼
+   [scripts/extract_text.py]            [scripts/format_assignment_output.py]
+   mask cancelled regions               denormalise bboxes
+   → Claude Sonnet 4.6 (OpenRouter)     → assignment schema
+   OCR both original + masked
+                │                                  │
+                ▼                                  ▼
+       outputs_text/                       outputs_assignment/
+       <stem>_original.txt                 <stem>.txt
+       <stem>_cleaned.txt                  report.json
+       <stem>_diff.txt                     summary.txt
+       <stem>_masked.jpg
+       summary.txt
+```
 
----
+### Headline results (from [outputs_text/summary.txt](outputs_text/summary.txt))
 
-## 3. Files in flight
+- **96 of 100** images processed end-to-end (4 labelling-failed images get a `_status_labeling_failed.txt` stub).
+- **1972 s** wall-clock (~33 min) for the Sonnet OCR pass.
+- **1,043 characters** removed by masking across the whole corpus.
+- Top removal: `kk_024.jpg` (208 → 1 chars), `kk_079.jpg` (657 → 409), `kk_052.jpg` (241 → 105).
 
-| Path | Status | Notes |
-|---|---|---|
-| `notebooks/03_detector_v2.ipynb` | **created this session** | 18 cells; built via `/tmp/build_v2_notebook.py` and executed headlessly. Don't edit cells by hand — re-run the builder if structural changes are needed. |
-| `outputs_v2/*.png` | **created this session** | 100 five-panel PNGs (`*_detected_v2.png`): original / cleaned binary / density-only flags / crossings-only flags / final boxes. |
-| `/tmp/build_v2_notebook.py` | created this session | One-shot nbformat builder for the V2 notebook. Ephemeral; not under version control. |
-| `/Users/rishav/.claude/plans/witty-rolling-sonnet.md` | created this session | V2 design plan. Superseded by pivot but kept for reference. |
-| `notebooks/02_baseline_detector.ipynb` | unchanged (V1, prior session) | Kept intact for A/B comparison. |
-| `outputs/*.png` | unchanged (V1, prior session) | 100 three-panel PNGs. Side-by-side comparison reference. |
-| `.env` / `.env.example` | unchanged | Will need `OPENROUTER_API_KEY=...` added once user funds account. |
+### Known failures (from [rough.txt](rough.txt))
 
----
-
-## 4. Failed attempts
-
-### V1 — density-only detector
-
-- **Approach:** adaptive threshold → 40×40 sliding window → flag if window > 40 % ink → dilate-merge → bbox.
-- **Why it failed:**
-  - Missed **every big-X cross-out** (a 2-line X over a 200-px answer is ~5 % density — far below 0.4).
-  - Flagged horizontal **ruled lines** (multiple lines in a window push density past 0.4).
-  - Flagged **underlines** under final answers.
-  - Flagged **college/institution logos** in the top-right corner.
-  - Asymmetric on Venn diagrams: clean Venn + labels **flagged**, X'd-out Venn **missed**.
-
-### V2 — density + Hough crossings + morphology + AND/OR
-
-- **Approach:** added (a) horizontal-stroke removal in preprocess, (b) top-8 % header mask, (c) Hough line-crossing count per window, (d) flag if `(density > 0.4 AND crossings >= 2) OR (crossings >= 4)`, (e) aspect-ratio post-filter for surviving underlines.
-- **Symptoms observed in `outputs_v2/` (user-reported):**
-  - **Still misses large big-X cross-outs.** `HoughLinesP` `minLineLength=60` rejects curved or broken fast pen strokes.
-  - **Grid paper false positives.** V2 strips horizontal lines but **not vertical** — every grid intersection triggers the crossings detector.
-  - **Math notation false positives.** `6` crossed out with `3` written beside it (a legitimate edit) gets flagged. `⇒` (equals + arrow + curve) gets flagged.
-  - **Geometry false positives.** Triangle corner with angle-arc + label gets flagged because the small dense region looks chaotic.
-  - **Dense handwriting false positives.** Sequences like `"bit D … bit C …"` (actual answers) get flagged as scribbles.
-  - **Over-merging.** `MERGE_KERNEL=3` (120-px dilation) joins unrelated regions into one giant bounding box; a single-line crossout pulls neighbouring content into the same box.
-  - Detection-rate overshoot: 26/100 (V1) → 73/100 (V2), heavy on false positives.
-- **Why it failed at the root:** the remaining hard cases (math correction vs scribble, geometry construction vs chaos, dense legitimate handwriting vs dense scribble) all require **semantic judgment** that pixel-level heuristics cannot perform. Continued patching would be whack-a-mole.
+- `kk_004`: image is fully masked but `cleaned.txt` still contains some values → mask boxes do not fully cover the underlying text.
+- `kk_010`: Sonnet passed OCR through unchanged for the cleaned pass — no semantic re-reading.
+- Positive notes the user flagged: logos handled well, diagrams tagged accurately. Don't regress these.
 
 ---
 
-## 5. Next step
+## 3. Secondary track — YOLO Tier 1 (fast local inference)
 
-**Run 8 representative images through 3–4 VLMs via OpenRouter and compare side-by-side with V2.**
+Goal: replace the Qwen API call at inference time with a tiny on-device YOLO so the per-page cost drops to zero. **Not on the critical path for the assignment writeup.**
 
-### Concrete steps
+Status: **paused mid-training**. [scripts/train_tier1.sh](scripts/train_tier1.sh) was run once, training process was interrupted at epoch 5/100, and no training process is running now (`/tmp/yolo_train.log` is frozen at 21:43; `ps aux` confirms nothing yolo-related is alive).
 
-1. **User action:** fund $2 on https://openrouter.ai/ and add `OPENROUTER_API_KEY=...` to `/Users/rishav/Desktop/exam-ocr-pipeline/.env`.
-2. **Pick 8 images** covering the failure modes: 1 clean baseline, 1 big-X miss, 1 grid paper, 1 math correction (`6` → `3`), 1 geometry corner with angle arc, 1 dense handwriting that V2 false-flagged, 1 underline, 1 with institutional logo.
-3. **Write a small script** (~30 lines) that POSTs each image + a strict prompt (*"return JSON bboxes for scribbled-out / crossed-out regions only; exclude underlines, math symbols like ⇒, geometric construction marks, ruled or grid lines, institutional logos"*) to each of:
-   - `anthropic/claude-sonnet-4.6` — strongest reasoning
-   - `qwen/qwen-2.5-vl-72b-instruct` — best open-source VLM
-   - `meta-llama/llama-3.2-90b-vision-instruct` — Meta's flagship open VLM
-   - `google/gemini-2.0-flash-001` — cheap and fast
-4. **Render returned bboxes** onto the originals and save under `outputs_vlm_<model>/*.png`.
-5. **Eyeball all five folders** (V1, V2, and the per-model VLM outputs) and decide:
-   - **VLM clean** → V3 = pure VLM detector pipeline (~$0.02–0.10 / image production cost).
-   - **VLM partial** → hybrid: V2 finds cheap candidates → VLM verifies each one.
-   - **VLM no better** → V2.1 patches only (vertical-line strip, `MERGE_KERNEL=1`, higher `MIN_CROSSINGS_X`) and accept semantic limits.
+Files:
+- [scripts/prepare_yolo_dataset.py](scripts/prepare_yolo_dataset.py) — collapses 6 classes → 2 (`cancelled`, `valid_answer`), stratified 76/10/10 split, seed 42. **Done — dataset exists at `data/yolo/`**.
+- [scripts/train_tier1.sh](scripts/train_tier1.sh) — YOLOv11n, `imgsz=1280`, `batch=8`, `device=mps`, 100 epochs. **Ran 4 full epochs + part of epoch 5 before stopping.** Reached `mAP@0.5=0.045` (loss still dropping — too early to draw conclusions).
+- [scripts/evaluate_tier1.py](scripts/evaluate_tier1.py) — eval + report writer. **Has a path bug:** expects weights at `runs/detect/tier1_baseline/weights/best.pt`, but training actually wrote them to `runs/detect/runs/detect/tier1_baseline/weights/best.pt` (double-nested). See §5 issue (1).
 
-**Estimated cost:** ~$0.25 total for the 4-model run.
-**Estimated runtime:** ~5 minutes wall-clock.
+Pass criteria (from the eval script): `mAP@0.5 > 0.30`, `valid_answer P > 0.50`, median CPU inference `< 200 ms`.
 
-### Optional 5th comparison point
+---
 
-Also run **Grounding DINO** locally on the same 8 images (free; ~10 min setup via `pip install groundingdino-py` + model download). It's purpose-built for "find regions matching this text prompt" so bbox quality is reliable — a useful free counterpoint to the VLMs.
+## 4. Files in the repo
+
+| Path | Purpose |
+|---|---|
+| `Handwriting_Scratch_Problem_Statement.md` | The assignment brief. |
+| `.env` | `OPENROUTER_API_KEY` — already set. |
+| `scripts/label_with_qwen.py` | v1 prompt, 2 classes. Superseded — kept for reference. |
+| `scripts/label_with_qwen_v2.py` | **v2 prompt, 6 classes. Active.** |
+| `scripts/render_labels.py`, `render_labels_v2.py` | Paint Qwen bboxes onto originals for visual review. Output to `outputs_labels*/`. |
+| `scripts/extract_text.py` | **Main pipeline: mask + Sonnet OCR.** |
+| `scripts/format_assignment_output.py` | **Produces the assignment's required output schema.** |
+| `scripts/prepare_yolo_dataset.py` | Secondary track. |
+| `scripts/train_tier1.sh` | Secondary track — paused. |
+| `scripts/evaluate_tier1.py` | Secondary track — has path bug. |
+| `data/labels/` | v1 labels (100 files). Reference only. |
+| `data/labels_v2/` | **v2 labels (96 files). Active.** |
+| `data/raw_vlm/`, `data/raw_vlm_v2/` | Raw Qwen responses (debug / re-parse). |
+| `data/yolo/` | YOLO-formatted dataset for tier 1. |
+| `outputs/`, `outputs_v2/` | V1 / V2 heuristic detector visualisations (abandoned approach). |
+| `outputs_labels/`, `outputs_labels_v2/` | Qwen bbox visualisations. |
+| `outputs_text/` | **Sonnet OCR outputs (389 files = 96 × 4 + summary + 4 status stubs).** |
+| `outputs_assignment/` | **Final assignment-format output (100 .txt + report.json + summary.txt).** |
+| `runs/detect/runs/detect/tier1_baseline/` | YOLO training run (incomplete). Note the double-nested path. |
+| `yolo11n.pt` | Pretrained YOLO weights. Should be `.gitignore`d. |
+| `rough.txt` | **User's running notes on what's broken — treat as the issue tracker.** |
+| `notebooks/02_baseline_detector.ipynb`, `03_detector_v2.ipynb` | Heuristic V1/V2 experiments, kept for reference. |
+| `src/{preprocessing,ocr,matching,api}/` | Production stubs, not the focus until detection is stable. |
+
+---
+
+## 5. Known issues / gotchas
+
+1. **YOLO training output is double-nested.** `runs/detect/runs/detect/tier1_baseline/` because [scripts/train_tier1.sh](scripts/train_tier1.sh) does `cd "$(dirname "$0")/.."` and then passes `project='runs/detect'`. [scripts/evaluate_tier1.py:28](scripts/evaluate_tier1.py#L28) points at the wrong (non-nested) path. Fix before evaluating.
+2. **YOLO training is incomplete** (4 epochs out of 100). Resume with `resume=True` from `last.pt`, or restart fresh. **Only relevant if you want to push the secondary track forward.**
+3. **`labels_v2/` is missing 4 files.** Those 4 Qwen calls failed; the 4 images get a `*_status_labeling_failed.txt` stub in `outputs_text/`. To close the gap, re-run [scripts/label_with_qwen_v2.py](scripts/label_with_qwen_v2.py) (it skips already-labeled files), or call a stronger model on just those 4.
+4. **Mask coverage in `extract_text.py`.** Bboxes from Qwen don't always fully cover the text underneath (kk_004 is the canonical example). Possible fixes: expand each bbox by N pixels before masking, or use a fill colour-matched to surrounding paper instead of pure white.
+5. **`yolo11n.pt` + `data/yolo/` + `runs/` are untracked but huge.** Add to `.gitignore` before committing.
+
+---
+
+## 6. Next step — pick up here
+
+Likely priorities (in order):
+
+1. **Decide the assignment writeup format.** [outputs_assignment/](outputs_assignment/) already produces the required per-image text + a `report.json`. May need a top-level `report.md` summarising approach + results + the `rough.txt` failure cases.
+2. **Fix the 4 labeling failures** by re-running [scripts/label_with_qwen_v2.py](scripts/label_with_qwen_v2.py) (idempotent — skips existing labels).
+3. **Patch `kk_004`-style mask incompleteness:** add a bbox-expansion parameter (e.g. 8 px padding) in [scripts/extract_text.py:81-96](scripts/extract_text.py#L81-L96), re-run on the affected images only, eyeball.
+4. **(Optional)** finish YOLO training. Fix the path bug in [scripts/evaluate_tier1.py:28](scripts/evaluate_tier1.py#L28), resume with `resume=True`, then run eval to get a Tier 1 PASS/FAIL.
+5. **(Optional)** add a Grounding DINO baseline run on a subset for comparison — gives a "what if we used a purpose-built grounding model" data point in the writeup.
+
+---
+
+## 7. Pointers
+
+- **OpenRouter key:** in [.env](.env). Loaded by both `label_with_qwen*.py` and `extract_text.py` via a small inline `load_env`.
+- **Default VLM gateway:** OpenRouter (per project memory — multi-model gateway preferred over single-vendor for experiments).
+- **Conda env activation:** `conda activate examocr` then `python scripts/<name>.py` from the project root. `train_tier1.sh` uses an absolute path to the env's python so it doesn't need activation.
+- **Memory:** project memory now lives at `~/.claude/projects/-Users-rishav-Desktop-exam-ocr-pipeline/memory/` (migrated this session from the old `-ocr/` path).

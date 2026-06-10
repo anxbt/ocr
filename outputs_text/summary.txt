@@ -1,22 +1,14 @@
 === Text Extraction Summary ===
 Model: anthropic/claude-sonnet-4.6
-Wall-clock: 1972s
+Wall-clock: 32s
 
-Successfully processed: 96/100
+Successfully processed: 2/100
 Skipped (labeling_failed): 4
 Failed: 0
 
-Total characters removed by masking: 1043
-Average per processed image:         11
+Total characters removed by masking: 101
+Average per processed image:         50
 
 Top 10 images by characters removed (clearest evidence masking helped):
-  kk_079.jpg: 657 -> 409 (248 chars removed)
-  kk_024.jpg: 208 -> 1 (207 chars removed)
-  kk_052.jpg: 241 -> 105 (136 chars removed)
-  kk_045.jpg: 389 -> 286 (103 chars removed)
-  kk_066.jpg: 267 -> 168 (99 chars removed)
-  kk_046.jpg: 318 -> 223 (95 chars removed)
-  kk_031.jpg: 655 -> 564 (91 chars removed)
-  kk_042.jpg: 450 -> 362 (88 chars removed)
-  kk_048.jpg: 396 -> 326 (70 chars removed)
-  kk_043.jpg: 224 -> 166 (58 chars removed)
+  kk_004.jpg: 73 -> 1 (72 chars removed)
+  kk_010.jpg: 125 -> 96 (29 chars removed)

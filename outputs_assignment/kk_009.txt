@@ -1,9 +1,0 @@
-image_id: kk_009.jpg
-has_cancelled_work: false
-regions:
-  - label: valid_answer
-    box: [388, 54, 874, 86]
-    recommendation: keep_as_answer
-  - label: valid_answer
-    box: [423, 133, 730, 180]
-    recommendation: keep_as_answer

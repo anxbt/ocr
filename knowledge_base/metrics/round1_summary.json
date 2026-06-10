@@ -1,0 +1,48 @@
+{
+  "generated": "2026-06-05",
+  "dataset": {
+    "labeled_pages_total": 1543,
+    "unique_pages_used": 1494,
+    "split": { "train": 1195, "val": 149, "test": 150 },
+    "classes_boxes": {
+      "scribbled_out": 2978,
+      "crossed_out": 1167,
+      "valid_answer": 944,
+      "overwritten": 333,
+      "large_cut": 275,
+      "unclear": 117
+    },
+    "total_boxes": 5814
+  },
+  "round1_benchmark": {
+    "note": "validation split; YOLO @1024px, RF-DETR @~500px default (under-resolved); 100 epochs each",
+    "models_ranked": [
+      { "model": "yolo26m", "val_mAP50": 0.372, "val_mAP50_95": 0.1875, "test_mAP50": 0.306, "test_mAP50_95": 0.140 },
+      { "model": "yolo26s", "val_mAP50": 0.362, "val_mAP50_95": 0.174 },
+      { "model": "rfdetr_m", "val_mAP50": 0.342, "val_mAP50_95": 0.170 },
+      { "model": "rfdetr_s", "val_mAP50": 0.334, "val_mAP50_95": 0.158 },
+      { "model": "yolo26n", "val_mAP50": 0.315, "val_mAP50_95": 0.149 },
+      { "model": "rfdetr_n", "val_mAP50": 0.255, "val_mAP50_95": 0.119 }
+    ],
+    "per_class_mAP50_95_best": {
+      "yolo26m": { "large_cut": 0.497, "valid_answer": 0.206, "scribbled_out": 0.191, "crossed_out": 0.174, "overwritten": 0.057, "unclear": 0.001 },
+      "rfdetr_m": { "large_cut": 0.515, "scribbled_out": 0.171, "crossed_out": 0.137, "valid_answer": 0.114, "overwritten": 0.051, "unclear": 0.033 }
+    }
+  },
+  "resolution_signal": {
+    "rfdetr_s_500px_100epochs": { "val_mAP50": 0.334, "val_mAP50_95": 0.158 },
+    "rfdetr_s_768px_3epochs": { "val_mAP50": 0.265, "val_mAP50_95": 0.120 },
+    "interpretation": "3 epochs at 768px nearly matched 100 epochs at 500px -> input resolution is the dominant accuracy lever; full-resolution training is the highest-value next step."
+  },
+  "cost_so_far_usd_estimate": "8-12",
+  "overnight_running": {
+    "models": ["rfdetr:s:768", "rfdetr:m:768", "yolo:m:1280", "yolo:l:1024"],
+    "epochs": 150,
+    "purpose": "fairer mid-resolution comparison while we decide on the full-resolution run"
+  },
+  "proposed_next": {
+    "ask_usd": 40,
+    "plan": "full-resolution (1024px) training, all architectures, 150-300 epochs, on the frozen split",
+    "expected": "material mAP lift (esp. recall on small strikes) + a fair, final YOLO-vs-RF-DETR decision"
+  }
+}

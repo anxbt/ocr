@@ -1,0 +1,74 @@
+{
+  "generated": "2026-06-05",
+  "round": "2 \u2014 overnight, higher resolution",
+  "config": {
+    "rfdetr": "768px",
+    "yolo_medium": "1280px",
+    "yolo_large": "1024px",
+    "epochs": 150,
+    "split": "frozen 1195/149/150"
+  },
+  "models_ranked": [
+    {
+      "model": "rfdetr_m",
+      "resolution": 768,
+      "val_mAP50": 0.3618,
+      "val_mAP50_95": 0.1863,
+      "per_class": {
+        "large_cut": 0.5647,
+        "scribbled_out": 0.2003,
+        "crossed_out": 0.1769,
+        "valid_answer": 0.112,
+        "unclear": 0.0323,
+        "overwritten": 0.0317
+      }
+    },
+    {
+      "model": "yolo26m",
+      "resolution": 1280,
+      "val_mAP50": 0.3765,
+      "val_mAP50_95": 0.1848,
+      "test_mAP50": 0.3107,
+      "test_mAP50_95": 0.1362,
+      "per_class": {
+        "large_cut": 0.4805,
+        "valid_answer": 0.2019,
+        "scribbled_out": 0.2061,
+        "crossed_out": 0.1683,
+        "overwritten": 0.0384,
+        "unclear": 0.0135
+      }
+    },
+    {
+      "model": "rfdetr_s",
+      "resolution": 768,
+      "val_mAP50": 0.3582,
+      "val_mAP50_95": 0.1782,
+      "per_class": {
+        "large_cut": 0.485,
+        "scribbled_out": 0.1901,
+        "crossed_out": 0.1726,
+        "valid_answer": 0.1413,
+        "overwritten": 0.0779,
+        "unclear": 0.0024
+      }
+    },
+    {
+      "model": "yolo26l",
+      "resolution": 1024,
+      "val_mAP50": 0.3584,
+      "val_mAP50_95": 0.1721,
+      "test_mAP50": 0.3159,
+      "test_mAP50_95": 0.1323,
+      "per_class": {
+        "large_cut": 0.4316,
+        "valid_answer": 0.1982,
+        "scribbled_out": 0.1795,
+        "crossed_out": 0.1573,
+        "overwritten": 0.0654,
+        "unclear": 0.0008
+      }
+    }
+  ],
+  "headline": "At fair resolution RF-DETR-medium leads (0.186 mAP50-95); RF-DETR still climbing with resolution while YOLO plateaued; YOLO-large overfit (lost to YOLO-medium)."
+}

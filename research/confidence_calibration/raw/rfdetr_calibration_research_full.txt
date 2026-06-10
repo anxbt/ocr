@@ -1,0 +1,232 @@
+{
+  "summary": "Lean, citation-verified research: post-hoc confidence calibration + conformal/selective thresholding for RF-DETR (object-detector) scores, to set a reliable masking threshold that avoids false positives.",
+  "agentCount": 4,
+  "logs": [],
+  "result": {
+    "plan": "I'll synthesize the three research findings into a concrete plan. The findings are highly consistent, so I can fuse them directly without additional research.\n\n# RF-DETR Confidence Calibration + Masking Threshold Plan\n\n## 1. TL;DR\n\n**Two stages, both post-hoc, score-only, no retraining — exactly matching your constraints (deterministic detector, frozen GT split, possibly no logits):**\n\n- **Calibrate with per-class Isotonic Regression.** All three findings converge: for DETR-family detectors, post-hoc isotonic regression is the strongest score-only calibrator and even beats train-time methods (ECCV-2024: Deformable-DETR + isotonic beats Cal-DETR by >7 D-ECE on COCO). It is monotone (preserves ranking, so a downstream threshold stays meaningful) and needs only final 0-1 scores. Use Platt/logistic scaling for small/rare classes where isotonic overfits into a jagged step function.\n- **Then add conformal — do NOT skip it.** Calibration makes \"0.8 ≈ 80% precision\" interpretable, but it gives **no guarantee** on false positives. Your hard requirement (\"provably keep valid-answer-hidden near zero\") is a *risk-control* problem, not a calibration problem. Use **Conformal Risk Control (CRC)** to pick the threshold; upgrade to **RCPS or Learn-then-Test (LTT)** if you need a high-probability (not just in-expectation) bound, or if the FP-vs-threshold curve is non-monotone.\n- **Skip temperature scaling.** It wants logits you may not have and is the weakest detection calibrator in every cited benchmark.\n- **Recommendation for student exams (high stakes):** use **RCPS or LTT** for the threshold, not plain CRC. Hiding a valid answer is costly, so you want P(valid-answer-hidden rate ≤ α) ≥ 1−δ (a worst-case promise), not merely E[rate] ≤ α (an average).\n\n## 2. Step-by-Step Recipe\n\n### Stage 0 — Splits (do this first, avoid leakage)\n- Use a frozen split **disjoint** from anything used to pick RF-DETR weights/epoch.\n- Partition into **calibration** (fit isotonic + run CRC/LTT) and **test** (final confirmation only). A 3-way split (train-detector / calibrate / test) is cleanest.\n\n### Stage 1 — Build the matched calibration set\n- Run RF-DETR on the calibration split; keep **post-NMS** detections only.\n- **DETR caveat (Object-Level Calibration, 2412.01782):** DETR scores are over-dispersed and only the single matched query per object is well-calibrated. Calibrate the kept detections you actually mask, not raw queries.\n- For each kept box, assign label `TP=1 / FP=0` by IoU vs GT, **matched per class** (`crossed_out`, `scribbled_out`, `large_cut`, etc.). **Fix and document IoU=0.5** — the LaECE paper shows results are sensitive to this threshold.\n- Output: a `(score, class, box_coords, TP/FP)` table — the input every method below consumes.\n\n### Stage 2 — Reliability diagram + ECE, then fit per-class\n- Plot a reliability diagram and compute **D-ECE** (detection-ECE = deviation of empirical *precision* from confidence — NOT classification accuracy/ECE) per class.\n- Optionally compute **box-conditioned D-ECE** (binning on confidence + cx, cy, w, h) to check whether miscalibration depends on box location/size — relevant since exam scribbles cluster spatially (margins vs body).\n- Fit **per-class Isotonic Regression**. For small/rare classes (e.g. `large_cut` ~160, `overwritten` tiny), use **Platt/logistic** instead. If box-conditioned D-ECE shows residual location/scale miscalibration, switch that class to netcal's **Dependent Logistic or Beta** calibrator (ingests box coords).\n- Re-check reliability diagram + D-ECE after fitting. Now \"0.8\" ≈ 80% precision.\n\n### Stage 3 — Set the threshold WITH a guarantee\nDefine the loss on the cost you actually fear: **valid-answer-hidden = a box masking a region GT says is NOT cancelled** (a false positive, ideally weighted by valid-answer *area* covered).\n\n- **Start: CRC (2208.02814).** Closed form: pick smallest λ with `(n/(n+1))·mean_cal_loss(λ) + B/(n+1) ≤ α` (B=1, α≈0.01–0.02). Confirm the loss is monotone non-increasing in λ first. Gives E[valid-answer-hidden] ≤ α in minutes.\n- **Upgrade to RCPS (2101.02703)** for the high-probability promise P(rate ≤ α) ≥ 1−δ via an upper-confidence bound — recommended for hiding student answers.\n- **Use LTT (2110.01052)** if the FP-vs-threshold curve is **non-monotone** (matching/NMS artifacts — explicitly flagged for detection by SeqCRC, 2505.24038), or if you want to co-calibrate the confidence threshold with a box localization margin. LTT returns the full set of valid λ; then pick the one that **maximizes masking coverage** within that certified-safe set.\n- **DETR blueprint:** follow **SeqCRC (2505.24038)** — it does exactly this for detectors including DETR (sequentially calibrate confidence threshold + localization margin + class threshold, splitting α across stages, with a monotonization trick).\n\n### Stage 4 — Confirm on the frozen test split\n- Apply the fitted calibrator + chosen λ to the held-out test split. Report: D-ECE (calibration sanity), realized valid-answer-hidden rate (should be ≤ α), and masking coverage (how much true cancellation you catch).\n- **Abstain track (optional):** auto-mask only boxes above the certified-safe threshold; route boxes in the uncertain band (below threshold) to a human reviewer — formalized via Calibrated Selective Classification (2208.12084).\n\n## 3. Tooling\n- **fiveai/detection_calibration** (`https://github.com/fiveai/detection_calibration`) — primary. Official ECCV-2024 code; isotonic/Platt/linear/temperature on scores only; IoU matching to GT; computes LaECE / D-ECE / AP. API: `DetectionCalibration(val_ann, test_ann).fit(val_dets, calibrator_type='isotonic_regression')`.\n- **netcal / EFS-OpenSource calibration-framework** (`https://github.com/EFS-OpenSource/calibration-framework`) — reliability diagrams, `ECE(detection=True)` for D-ECE, and the box-conditioned `LogisticCalibrationDependent` / `BetaCalibrationDependent` / `HistogramBinning(detection=True)`.\n- **sklearn `IsotonicRegression`** — minimal fallback for the per-class fit if you don't want the full library.\n- **Stage 3 (conformal):** no turnkey lib for your exact loss — implement CRC (one closed-form line) or LTT (grid + Hoeffding-Bentkus p-values + fixed-sequence/Bonferroni FWER) directly, or adapt the SeqCRC recipe (2505.24038).\n\n## 4. Pitfalls\n- **Per-class, not pooled.** Calibration map and optimal threshold differ by class.\n- **Leakage.** The split used to fit isotonic/threshold must be disjoint from detector model/epoch selection, and Stage 4 test must be untouched until the end.\n- **Calibrate post-NMS kept detections, not raw queries** (DETR over-dispersion).\n- **IoU-threshold sensitivity** — fix and document IoU=0.5; it changes TP/FP labels and the whole curve.\n- **Class imbalance / tiny classes** — isotonic gets jagged/unreliable; prefer Platt there.\n- **Non-monotone loss** — detection FP-vs-threshold is often non-monotone (NMS/matching); naive CRC's monotonicity assumption breaks. Use LTT or SeqCRC's monotonization.\n- **Calibration-set size** — at tiny α, the `B/(n+1)` correction and p-value slack must be small; you need enough matched boxes.\n- **Drift** — handwriting/scanners shift across exam batches. Guarantees hold only under exchangeability between calibration split and production. Re-fit per cohort; monitor D-ECE as a drift alarm.\n- **Define the loss on the real cost** — \"box overlaps a valid_answer (area)\" is more meaningful for you than generic detection FP.\n- **Expectation vs high-probability** — decide up front. CRC bounds the average; RCPS/LTT bound the tail. For hiding student answers, prefer the tail bound.\n\n## 5. Reading List (only URLs that appeared in the findings)\n\n**Solid (primary sources / official code):**\n- On Calibration of Object Detectors: Pitfalls, Evaluation and Baselines — ECCV 2024 Oral — `https://arxiv.org/abs/2405.20459` (the headline \"isotonic beats Cal-DETR by >7 D-ECE\" result; introduces LaECE)\n- fiveai/detection_calibration — `https://github.com/fiveai/detection_calibration` (official code for the above)\n- Multivariate Confidence Calibration for Object Detection (Küppers et al. 2020) — `https://ar5iv.labs.arxiv.org/html/2004.13546` (defines D-ECE on precision, box-conditioned binning) — *note: ar5iv HTML mirror, not the canonical arxiv.org/abs page; content is fine but cite the canonical ID 2004.13546.*\n- netcal calibration-framework — `https://github.com/EFS-OpenSource/calibration-framework`\n- A Theoretical and Practical Framework for Evaluating Uncertainty Calibration in Object Detection (LaECE) — `https://arxiv.org/pdf/2309.00464`\n- Conformal Risk Control (Angelopoulos et al. 2022) — `https://arxiv.org/abs/2208.02814`\n- RCPS: Distribution-Free, Risk-Controlling Prediction Sets — `https://arxiv.org/abs/2101.02703`\n- Learn then Test (Angelopoulos & Bates et al.) — `https://arxiv.org/abs/2110.01052`\n- Calibrated Selective Classification — `https://arxiv.org/html/2208.12084v2`\n\n**Newer / verify before relying:**\n- Conformal Object Detection by Sequential Risk Control (SeqCRC, 2025) — `https://arxiv.org/html/2505.24038` — *2025 preprint, the most directly-applicable DETR blueprint but newest and least peer-reviewed; verify the method before depending on it.*\n- Quantifying the Reliability of Predictions in Detection Transformers / Object-Level Calibration (2024) — `https://arxiv.org/html/2412.01782v2` — *source of the \"calibrate post-NMS kept detections, not raw queries\" caveat; 2024 preprint, sanity-check before quoting numbers.*\n\n**Flag:** one finding cited the ECCV-2024 paper via `https://www.emergentmind.com/papers/2405.20459` (a third-party aggregator) — use the canonical `arxiv.org/abs/2405.20459` instead. No invented citations; every URL above came from the findings.",
+    "findings": [
+      {
+        "summary": "Post-hoc calibration for RF-DETR is well-supported by 2020-2024 literature, and the strongest evidence points away from temperature scaling toward isotonic regression / histogram binning for DETR-family detectors. Key facts verified from primary sources: (1) The standard classification metric ECE is the wrong target for detection; use Detection-ECE (D-ECE) or Localization-aware ECE (LaECE), which measure deviation of empirical PRECISION (not accuracy) from confidence, and crucially can be conditioned on box properties (center cx/cy, width, height) so you detect location/scale-dependent miscalibration (Kuppers et al. 2020). (2) Properly-designed post-hoc calibrators beat train-time methods: the ECCV-2024 fiveai paper reports Deformable-DETR + isotonic regression beats the train-time SOTA Cal-DETR by >7 D-ECE on COCO, and isotonic regression is their best for DETR-family. (3) The relevant post-hoc methods (isotonic regression, Platt/logistic scaling, histogram binning, beta calibration) operate on FINAL CONFIDENCE SCORES with a labeled holdout set and NO retraining and NO logits — temperature scaling is the one method that technically wants logits, and it is also reported as the weakest for detection. (4) For your actual hard requirement (\"provably keep false positives near zero\"), calibration alone gives no guarantee; the correct tool is Conformal Risk Control (Angelopoulos et al. 2022), which picks a score threshold lambda on the calibration set so a chosen monotone risk (e.g., false-positive rate, or \"valid-answer-hidden\" rate) is bounded below a user-set alpha with a finite-sample guarantee, using only frozen-model scores + labels. Recommended stack: calibrate scores with isotonic regression (audited by box-conditioned D-ECE/LaECE), then set the masking threshold via conformal risk control on your frozen val/test split. Two ready-made libraries exist: fiveai/detection_calibration (isotonic/Platt/temperature, LaECE/D-ECE) and netcal / EFS-OpenSource calibration-framework (histogram binning, logistic, beta, D-ECE, detection=True mode).",
+        "methods": [
+          {
+            "name": "Isotonic Regression (post-hoc)",
+            "what": "Fits a monotonic, non-parametric step mapping from raw score to calibrated score (=empirical precision) on a labeled holdout. Most flexible single-input calibrator; ECCV-2024 reports it as best for DETR-family (Deformable-DETR + isotonic beats train-time Cal-DETR by >7 D-ECE on COCO).",
+            "when_to_use": "Default recommendation for RF-DETR. You only have final scores, no retraining, and a frozen labeled split — its exact setting. Preserves ranking (monotone) so a downstream threshold is still meaningful.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Histogram Binning / multidimensional binning",
+            "what": "Bins detections by confidence (and optionally cx, cy, w, h) and replaces score with observed precision in each bin. Simple, directly optimizes D-ECE. Implemented in netcal (HistogramBinning, detection=True).",
+            "when_to_use": "When you suspect miscalibration depends on box location/size (e.g., scribbles in margins vs body). Use box-conditioned bins. Needs enough calibration samples per bin; can produce non-monotone steps.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Platt / Logistic scaling (incl. Dependent/multivariate)",
+            "what": "Fits a (multivariate) logistic regression mapping score (and optional box features) to calibrated probability. Parametric, data-efficient. netcal offers LogisticCalibrationDependent to model correlations with box coords.",
+            "when_to_use": "Small calibration set where binning is too noisy, or when you want a smooth box-feature-aware mapping. Good middle ground between temperature scaling and isotonic/binning.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Beta calibration (incl. Dependent)",
+            "what": "Like logistic scaling but uses beta-distribution link, better suited to scores already on [0,1]. netcal BetaCalibrationDependent adds box-info dependence.",
+            "when_to_use": "When inputs are already probabilities in [0,1] (RF-DETR scores) rather than logits; often better-fitting than plain Platt on bounded scores.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Temperature scaling",
+            "what": "Single scalar T divides logits before softmax. Standard for classifiers. For detection it is reported INFERIOR (one T cannot fit multiple dense prediction maps) and it natively expects logits.",
+            "when_to_use": "Only if you actually have logits and want a 1-parameter baseline. Not recommended as your primary method; weakest for detection in the cited benchmarks.",
+            "score_only_ok": "partly"
+          },
+          {
+            "name": "Conformal Risk Control (threshold selection)",
+            "what": "Distribution-free procedure (Angelopoulos et al. 2022) that picks a threshold lambda on the calibration set so the EXPECTED value of any monotone loss (false-positive rate, valid-answer-hidden rate) is provably <= alpha with a finite-sample guarantee. Generalizes split conformal prediction.",
+            "when_to_use": "This is the method for your actual goal: set the RF-DETR masking threshold so FP/valid-answer-hidden is provably near zero. Apply AFTER calibration. Uses only frozen scores + labeled split; no retraining/logits.",
+            "score_only_ok": "yes"
+          }
+        ],
+        "papers": [
+          {
+            "title": "On Calibration of Object Detectors: Pitfalls, Evaluation and Baselines (ECCV 2024, Oral)",
+            "url": "https://arxiv.org/abs/2405.20459",
+            "year": "2024",
+            "finding": "Post-hoc calibrators, designed/evaluated properly, beat train-time methods: Deformable-DETR + post-hoc Isotonic Regression outperforms train-time SOTA Cal-DETR by >7 D-ECE on COCO. Isotonic regression is best for DETR-family; temperature scaling is inferior for detection. Methods operate on final confidence scores, no retraining. Introduces/uses LaECE (localization-aware ECE)."
+          },
+          {
+            "title": "detection_calibration (fiveai) — official ECCV-2024 library",
+            "url": "https://github.com/fiveai/detection_calibration",
+            "year": "2024",
+            "finding": "Open-source, detector-agnostic post-hoc calibration: implements Temperature Scaling, Platt Scaling, Linear Regression, Isotonic Regression. Works on detection scores + GT from a holdout, no retraining. Computes LaECE, LRP error, AP, D-ECE. Tutorials use Deformable-DETR; supports COCO/Cityscapes/LVIS. Directly usable for RF-DETR outputs."
+          },
+          {
+            "title": "Multivariate Confidence Calibration for Object Detection (Kuppers et al.)",
+            "url": "https://ar5iv.labs.arxiv.org/html/2004.13546",
+            "year": "2020",
+            "finding": "Defines D-ECE as expected deviation of observed PRECISION (not accuracy) vs confidence, conditioned on box properties (cx, cy, w, h). Proposes box-conditioned Histogram Binning, (Dependent) Logistic/Platt scaling, and Beta calibration. Black-box post-hoc, no detector retraining; operate on final confidence scores. Multidim histogram binning best in low-dim, multivariate logistic/beta best in high-dim."
+          },
+          {
+            "title": "net:cal calibration-framework (EFS-OpenSource)",
+            "url": "https://github.com/EFS-OpenSource/calibration-framework",
+            "year": "2024",
+            "finding": "Maintained Python library implementing the Kuppers et al. methods: HistogramBinning, LogisticCalibrationDependent, BetaCalibrationDependent, plus D-ECE metric. Detection mode via detection=True lets calibration depend on bounding-box info. Measures and mitigates miscalibration on uncertainty estimates without retraining."
+          },
+          {
+            "title": "Conformal Risk Control (Angelopoulos, Bates, Fisch, Lei, Schuster)",
+            "url": "https://arxiv.org/abs/2208.02814",
+            "year": "2022",
+            "finding": "Extends split conformal prediction to bound the expected value of ANY monotone loss (e.g., false-positive or false-negative rate) below a user-specified alpha with a finite-sample guarantee, by selecting a threshold lambda on a calibration set. Requires only frozen-model scores + a labeled calibration set; no retraining, no logits. This is the principled way to set a masking threshold that provably keeps FP near zero."
+          }
+        ],
+        "recommendation": "Two-stage, score-only, no-retraining pipeline on your frozen labeled val/test split. STAGE 1 (make \"0.8 means ~80% correct\"): fit Isotonic Regression mapping RF-DETR raw score -> calibrated precision on the val split (fiveai/detection_calibration or sklearn IsotonicRegression). Audit it with box-conditioned D-ECE / LaECE (netcal HistogramBinning with detection=True, binning on confidence + cx,cy,w,h) to confirm calibration does not break by box location/size — important since exam scribbles may cluster spatially. If a single-input isotonic map shows residual box-dependent miscalibration, switch to netcal's Dependent Logistic or Beta calibration that ingests box coordinates. Avoid temperature scaling: it is the weakest for detection and it wants logits you may not have. STAGE 2 (provable masking threshold): do NOT pick the threshold by eyeballing calibrated scores. Use Conformal Risk Control (Angelopoulos et al. 2022) on a held-out calibration portion: define your loss as the false-positive / \"valid-answer-hidden\" rate, set alpha very low (e.g., 0.01-0.02), and let CRC compute the threshold lambda on calibrated scores. This gives a finite-sample guarantee that expected valid-answer-hiding stays <= alpha while masking as much true cancellation as the data allows. Both stages use only final scores + the frozen labeled split, exactly matching your constraints (deterministic detector, ground-truth available, no logits, no retraining). Practical note: CRC's guarantee is in expectation over the exchangeable calibration distribution, so keep the calibration split representative of production pages and re-fit if the page distribution shifts."
+      },
+      {
+        "summary": "Use distribution-free risk control on your frozen labeled split to turn RF-DETR's uncalibrated box confidence into a threshold with a provable error bound. All methods below are post-hoc, model-agnostic, and need ONLY final scores plus a labeled holdout set (no logits, no retraining). Core move: define a per-box loss as a function of masking threshold lambda (valid-answer-hidden equals a box masking a region ground truth says is NOT cancelled, i.e. a false positive), then calibrate lambda to bound it. Hierarchy of strength: CRC (2208.02814) controls expected loss E[loss]<=alpha via a closed-form threshold using mean calibration loss plus a B/(n+1) correction; needs a bounded monotone loss. RCPS (2101.02703) gives a high-probability guarantee P(risk<=alpha)>=1-delta via an upper confidence bound; needs a monotone loss. LTT (2110.01052) treats each grid lambda as a null hypothesis, uses Hoeffding-Bentkus p-values plus FWER control, returns all lambdas with P(risk<=alpha)>=1-delta, and uniquely handles non-monotone risk and multiple jointly-tuned thresholds. SeqCRC (2505.24038) applies this to detectors (YOLO/Faster R-CNN/DETR), sequentially calibrating confidence threshold plus localization margin plus class threshold with finite-sample FP/coverage guarantees. Calibrated Selective Classification (2208.12084) formalizes abstaining uncertain boxes to a human reviewer.",
+        "methods": [
+          {
+            "name": "Conformal Risk Control (CRC)",
+            "what": "Closed-form post-hoc threshold lambda_hat = smallest lambda such that (n/(n+1))*mean_calibration_loss(lambda) + B/(n+1) <= alpha, bounding expected test loss E[loss(lambda_hat)] <= alpha. Needs loss monotone non-increasing in lambda and bounded by B.",
+            "when_to_use": "First thing to try. Define loss = valid-answer-hidden indicator, confirm it falls as the masking threshold rises, then one line picks the threshold bounding the average false-positive rate at alpha. No grid, no tuning.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "RCPS (Risk-Controlling Prediction Sets)",
+            "what": "Build an upper confidence bound on calibration risk and pick the threshold where UCB(lambda) <= alpha, giving P(risk(lambda_hat) <= alpha) >= 1-delta. Distribution-free, finite-sample, black-box. Needs a monotone loss.",
+            "when_to_use": "When an average bound is not enough and you need a worst-case promise: with probability 1-delta the valid-answer-hidden rate is at most alpha, for high-stakes masking of student answers.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Learn-then-Test (LTT)",
+            "what": "Each grid threshold is a null hypothesis risk(lambda) > alpha; compute a valid p-value (Hoeffding-Bentkus) per lambda on calibration data; apply an FWER-controlling test (Bonferroni or fixed-sequence) at level delta; return all lambdas with P(risk(lambda) <= alpha) >= 1-delta. Handles non-monotone risk and multiple parameters.",
+            "when_to_use": "When the FP-vs-threshold curve is non-monotone (matching/NMS artifacts), to co-calibrate confidence threshold with a box margin, or to get a whole valid lambda range then maximize masking coverage within it.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Sequential Conformal Risk Control (SeqCRC)",
+            "what": "Detector-specific: sequentially calibrates confidence threshold, localization margin, and class threshold on a holdout set, splitting the total error budget alpha across stages, with finite-sample distribution-free FP/coverage guarantees and a monotonization trick when box-matching breaks monotonicity. Model-agnostic across YOLO/Faster R-CNN/DETR.",
+            "when_to_use": "Direct blueprint for RF-DETR: calibrate the masking confidence threshold AND a box localization margin together so masked regions provably cover cancellations while false masks stay near zero.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Calibrated Selective Classification",
+            "what": "Post-hoc selector over frozen scores abstains where the confidence itself is untrustworthy, so accepted predictions are well-calibrated; coverage threshold tuned on holdout data. Risk-coverage tradeoff navigated empirically, no formal finite-sample bound on the tradeoff itself.",
+            "when_to_use": "Formalizes the abstain-to-human path: auto-mask only boxes in the provably-safe score region, route ambiguous boxes (uncertain band below the conformal threshold) to a reviewer.",
+            "score_only_ok": "yes"
+          }
+        ],
+        "papers": [
+          {
+            "title": "Distribution-Free, Risk-Controlling Prediction Sets (RCPS)",
+            "url": "https://arxiv.org/abs/2101.02703",
+            "year": "2021",
+            "finding": "Calibrates a black-box predictor on a holdout to give the high-probability finite-sample distribution-free guarantee P(risk <= alpha) >= 1-delta via an upper confidence bound on calibration risk; pure post-processing, no retraining, works on final predictions. Requires a monotone loss in the threshold."
+          },
+          {
+            "title": "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control (LTT)",
+            "url": "https://arxiv.org/abs/2110.01052",
+            "year": "2021",
+            "finding": "Reframes threshold selection as multiple hypothesis testing: per-lambda null risk(lambda) > alpha, valid Hoeffding-Bentkus p-values, FWER control (Bonferroni/fixed-sequence) at level delta. Returns all lambdas with P(risk(lambda) <= alpha) >= 1-delta. Uniquely handles non-monotone risks and multiple parameters; post-hoc on final scores, no retraining."
+          },
+          {
+            "title": "Conformal Risk Control (CRC)",
+            "url": "https://arxiv.org/abs/2208.02814",
+            "year": "2022",
+            "finding": "Closed-form post-hoc threshold (mean calibration loss reweighted plus a B/(n+1) correction) controlling E[loss] <= alpha for any bounded monotone non-increasing loss; tight up to O(1/n). Controls the expectation versus RCPS/LTT high-probability tail. No logits or retraining needed."
+          },
+          {
+            "title": "Conformal Object Detection by Sequential Risk Control (SeqCRC)",
+            "url": "https://arxiv.org/html/2505.24038",
+            "year": "2025",
+            "finding": "Applies sequential risk control to detectors including DETR variants: calibrates confidence threshold, localization margin, and class threshold on a holdout with finite-sample distribution-free FP/coverage guarantees, splitting the alpha budget across stages and using a monotonization trick when box-matching is non-monotone. Model-agnostic, no retraining."
+          },
+          {
+            "title": "Calibrated Selective Classification",
+            "url": "https://arxiv.org/html/2208.12084v2",
+            "year": "2022",
+            "finding": "Post-hoc selector over a frozen base model abstains on predictions with untrustworthy confidence so accepted predictions are calibrated; coverage threshold tuned on holdout data. Formalizes the abstain-to-human reject option but does not give a finite-sample bound on the risk-coverage tradeoff itself."
+          }
+        ],
+        "recommendation": "Start with CRC (2208.02814) on your frozen labeled split. Define a per-box loss = indicator that a box masks a region ground truth says is NOT cancelled (valid-answer-hidden = false positive). Confirm it is monotone non-increasing in the masking threshold lambda (higher threshold means fewer masks means fewer false masks). Apply the closed-form threshold (smallest lambda where reweighted mean calibration loss plus B/(n+1) is at or below alpha) with B=1 and a small alpha such as 0.01 to 0.02. This yields a defensible masking threshold in minutes with an expected-FP guarantee, no logits or retraining. Upgrade path: (a) need a worst-case rather than average promise? switch to RCPS (2101.02703) for P(FP-rate <= alpha) >= 1-delta via the upper confidence bound; (b) if matching/NMS makes the FP-vs-threshold curve non-monotone, or you want to co-calibrate the confidence threshold with a box localization margin, use LTT (2110.01052) with Hoeffding-Bentkus p-values plus fixed-sequence FWER control, then maximize masking coverage within the returned valid lambda set; (c) follow the SeqCRC recipe (2505.24038) as the concrete DETR blueprint since it does exactly this for detector confidence and box margins; (d) for the abstain track, route boxes in the band between the certified-safe high threshold and a lower confidence cutoff to a human reviewer, formalized via Calibrated Selective Classification (2208.12084) so you auto-mask only the certified region and defer the rest. Caveats grounded in the sources: guarantees hold only under exchangeability between your calibration split and deployment, so watch for distribution shift across exam batches/scanners and re-calibrate per cohort (or use non-exchangeable variants); the calibration set must be large enough that B/(n+1) and the p-value slack are small at your tiny target alpha; and decide expectation control (CRC) versus high-probability control (RCPS/LTT) up front, with the high-probability RCPS/LTT framing being safer for hiding student answers."
+      },
+      {
+        "methods": [
+          {
+            "name": "Isotonic Regression (post-hoc, score-only)",
+            "what": "Non-parametric monotone mapping from raw detector score s to calibrated probability p_hat, fit on a matched calibration set (each kept detection labeled TP=1/FP=0 by IoU vs GT). Monotone so it never reorders detections; preserves AP ranking. The fiveai ECCV-2024 paper reports D-DETR + post-hoc isotonic regression beats the train-time SOTA (Cal-DETR) by >7 D-ECE on COCO, i.e. post-hoc calibrators outperform train-time methods for DETR-family.",
+            "when_to_use": "Default first choice. You have a frozen GT val/test split and likely only final 0-1 scores. Best calibration quality of the score-only methods and no retraining. Fit per class (crossed_out / scribbled_out / large_cut) since calibration differs by class.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Platt / Logistic scaling (LogisticCalibration in netcal)",
+            "what": "Fit sigmoid(a*s + b) on matched calibration data. Parametric (2 params), data-efficient, smooth. netcal's detection=True variant can additionally condition on box info (e.g. relative position/scale) via LogisticCalibrationDependent.",
+            "when_to_use": "Use when the calibration set is small (few hundred matched boxes per class) where isotonic would overfit / produce a step function. Good fallback if isotonic looks jagged on your reliability diagram.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Histogram Binning / Detection-D-ECE binning (netcal)",
+            "what": "Bin detections by score (optionally also by box location/scale in a multidimensional histogram) and replace each bin's score with its empirical TP rate. This binning is exactly what the D-ECE metric measures.",
+            "when_to_use": "Simple, transparent, easy to explain to non-ML stakeholders ('boxes scoring 0.7-0.8 are right X% of the time'). Weaker than isotonic; mainly useful as a diagnostic and for the reliability diagram.",
+            "score_only_ok": "yes"
+          },
+          {
+            "name": "Temperature scaling",
+            "what": "Single-parameter T applied to logits before softmax/sigmoid.",
+            "when_to_use": "Generally NOT applicable for you: it needs logits, not final 0-1 scores, and a single scalar is the weakest detection calibrator in the cited benchmarks. Skip unless you can export pre-sigmoid logits.",
+            "score_only_ok": "no"
+          },
+          {
+            "name": "Conformal Risk Control / Learn-then-Test threshold selection",
+            "what": "Distribution-free, finite-sample procedure that picks the score threshold (a hyperparameter) so a user-specified risk is provably controlled at level alpha with high probability on exchangeable data. Learn-then-Test reframes threshold choice as multiple-hypothesis testing; it has been instantiated for FDR/false-positive control and IoU control in detection/segmentation. Model-agnostic, no retraining.",
+            "when_to_use": "This is the layer that delivers your actual requirement: 'provably keep false positives / valid-answer-hidden near zero.' Calibrate scores first (isotonic) for interpretability, then use CRC/LtT on the frozen split to choose the masking threshold that bounds the FP (or valid-answer-overlap) rate at e.g. <=1-2%. Watch the non-monotone-loss caveat below.",
+            "score_only_ok": "yes"
+          }
+        ],
+        "papers": [
+          {
+            "title": "Calibration of Object Detectors: Pitfalls & Baselines (LaECE / LRP framework, ECCV 2024 Oral)",
+            "url": "https://www.emergentmind.com/papers/2405.20459",
+            "year": "2024",
+            "finding": "Post-hoc calibrators (Platt, Isotonic, Temperature) work on final scores without retraining and SUBSTANTIALLY outperform recent train-time methods; D-DETR + post-hoc Isotonic Regression beats Cal-DETR by >7 D-ECE on COCO. Flags that existing evals use fixed/inconsistent thresholds for TP/FP and calibration, which biases conclusions."
+          },
+          {
+            "title": "fiveai/detection_calibration (official code for the ECCV-2024 LaECE paper)",
+            "url": "https://github.com/fiveai/detection_calibration",
+            "year": "2024",
+            "finding": "Python library implementing 4 post-hoc calibrators (temperature, Platt, linear, isotonic) that operate on detector output scores only, no retraining. API: DetectionCalibration(val_ann, test_ann).fit(val_dets, calibrator_type='isotonic_regression') -> transform -> evaluate_calibration. Reports LaECE (localization-aware) and D-ECE; matches preds to GT by IoU."
+          },
+          {
+            "title": "A Theoretical and Practical Framework for Evaluating Uncertainty Calibration in Object Detection (LaECE)",
+            "url": "https://arxiv.org/pdf/2309.00464",
+            "year": "2023",
+            "finding": "Defines LaECE; matching is per-class with an IoU threshold (TP iff IoU>thr). Pitfalls: results are sensitive to IoU threshold, TP/FP definition ambiguity, and class imbalance makes rare-class calibration unreliable. Isotonic/Platt operate on scores only and leave boxes fixed. Calibration set must be a separate, leakage-free split."
+          },
+          {
+            "title": "Quantifying the Reliability of Predictions in Detection Transformers (Object-Level Calibration / OCE)",
+            "url": "https://arxiv.org/html/2412.01782v2",
+            "year": "2024",
+            "finding": "DETR scores are over-dispersed: per GT object, only the single optimal matched (positive) query is well-calibrated; the other (negative) queries are poorly calibrated and their high confidence inversely correlates with image reliability. Confidence thresholding outperforms top-k/NMS; optimal thresholds cluster ~0.3 (model-specific). Implication: match-and-calibrate the kept post-NMS detections, not raw queries."
+          },
+          {
+            "title": "net:cal calibration framework (EFS-OpenSource)",
+            "url": "https://github.com/EFS-OpenSource/calibration-framework/blob/main/README.md",
+            "year": "2024",
+            "finding": "Python lib for detection calibration on confidence scores (0-1, not logits): HistogramBinning, LogisticCalibration/Platt, Beta, plus Dependent variants that condition on box position/scale (recommended for detection via detection=True). Provides ECE(detection=True) for D-ECE and ReliabilityDiagram for plots. fit(input, matched)/transform(input)."
+          },
+          {
+            "title": "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control (Angelopoulos & Bates et al., AOAS 2025)",
+            "url": "https://arxiv.org/abs/2110.01052",
+            "year": "2021",
+            "finding": "Distribution-free, finite-sample framework that selects a threshold hyperparameter to control a user-specified risk by reframing it as multiple hypothesis testing. Demonstrated for FDR control, IoU control in instance segmentation, type-1 error control. No model refitting; works with any underlying model. The principled way to set a masking threshold with a provable FP bound."
+          },
+          {
+            "title": "Conformal Object Detection by Sequential Risk Control",
+            "url": "https://arxiv.org/pdf/2505.24038",
+            "year": "2025",
+            "finding": "Applies conformal risk control to object detection as a post-processing step with finite-sample probabilistic guarantees at a desired error rate; model-agnostic, no retraining. Notes detection losses (balancing false positives vs true detections) are typically non-monotone in the threshold, which violates vanilla CRC assumptions and needs care."
+          }
+        ],
+        "recommendation": "Two-stage post-hoc pipeline on your frozen GT split, all score-only, no retraining.\n\nSTAGE 1 - Build the matched calibration set. Run RF-DETR on the val split, keep post-NMS detections, and for each kept box assign label TP=1/FP=0 by IoU vs GT (IoU>=0.5, matched PER CLASS: crossed_out, scribbled_out, large_cut). This is the (score, matched) table every method below consumes. Important DETR caveat (2412.01782): only the single matched query per object is well-calibrated and DETR scores are over-dispersed, so calibrate the kept detections you actually mask, not raw queries.\n\nSTAGE 2 - Calibrate the scores. Fit per-class Isotonic Regression (fiveai detection_calibration, calibrator_type='isotonic_regression'); it is the top score-only method and beat train-time Cal-DETR by >7 D-ECE on D-DETR. If a class has only a few hundred matched boxes (your large_cut=~160, overwritten=tiny), use Platt/Logistic instead to avoid a jagged step function. Validate with a reliability diagram + D-ECE on the held-out test split (netcal ReliabilityDiagram and ECE(detection=True), or fiveai evaluate_calibration). After this, '0.8' means ~80% precision.\n\nSTAGE 3 - Set the threshold WITH A GUARANTEE. A calibrated score alone does not bound your FP rate; use Conformal Risk Control / Learn-then-Test on the frozen split to pick the threshold t that provably keeps your chosen risk (false-positive rate, or fraction of valid_answer area masked) below alpha=0.01-0.02 with high probability. This is exactly your 'FP near zero' requirement and is distribution-free + retraining-free. Caveat (2505.24038): the FP-vs-coverage loss is non-monotone in t, so use the detection-specific CRC variants / Learn-then-Test multiple-testing machinery rather than naive monotone CRC.\n\nPITFALLS to avoid: (1) Per-class, not pooled - calibration and the right threshold differ by class. (2) Leakage - the split used to fit isotonic/threshold must be disjoint from anything used to pick RF-DETR weights/epoch. (3) IoU-threshold sensitivity changes the TP/FP labels and thus the curve (LaECE paper); fix and document IoU=0.5. (4) Class imbalance / small rare classes make isotonic unreliable - prefer Platt there. (5) Drift - exam handwriting/scanners shift over time; periodically re-fit the calibrator and re-run CRC on a fresh labeled batch, and monitor D-ECE as a drift alarm. (6) For your masking goal the more meaningful 'positive' may be 'box overlaps a valid_answer' (the cost you fear) - you can define the CRC risk directly on valid-answer-area-hidden rather than generic detection FP.\n\nTOOLING: fiveai/detection_calibration (purpose-built for this exact post-hoc detector-calibration flow, LaECE/D-ECE built in) as primary; netcal for reliability diagrams, D-ECE, and the box-conditioned Dependent calibrators; for Stage 3, implement Learn-then-Test (arxiv 2110.01052) or adapt Conformal Object Detection by Sequential Risk Control (2505.24038).",
+        "summary": "For RF-DETR / DETR-family score calibration in a masking-threshold pipeline, the literature is clear and favorable to your constraints: post-hoc, score-only calibration is both sufficient and SUPERIOR to train-time calibration for DETRs. The ECCV-2024 'Calibration of Object Detectors: Pitfalls & Baselines' paper shows Deformable-DETR with post-hoc Isotonic Regression beating the train-time SOTA (Cal-DETR) by >7 D-ECE on COCO, and its library (fiveai/detection_calibration) plus netcal both implement isotonic/Platt/histogram calibrators that consume only final 0-1 confidence scores - no logits, no retraining. DETR-specific behavior matters: DETR outputs are over-dispersed and only the single matched (positive) query per object is well-calibrated, so you must build the calibration set from post-NMS kept detections matched to GT by IoU, per class. Because a calibrated score still does not by itself BOUND false positives, the second, decisive layer is distribution-free risk control (Conformal Risk Control / Learn-then-Test): it selects the masking threshold with a finite-sample guarantee that your false-positive (or valid-answer-hidden) rate stays below a chosen alpha - exactly your 'provably near-zero FP' goal - and is also model-agnostic and retraining-free. Recommended pipeline: (1) match val detections to GT by IoU per class, (2) fit per-class Isotonic (Platt for small/rare classes) and verify via reliability diagram + D-ECE, (3) set the threshold via CRC/LtT to bound the FP rate, handling the known non-monotone-loss caveat. Main pitfalls: per-class calibration (not pooled), split leakage, IoU-threshold sensitivity, class imbalance, and drift (re-fit periodically; use D-ECE as a drift alarm).\""
+      }
+    ]
+  }
+}

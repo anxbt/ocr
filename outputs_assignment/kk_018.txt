@@ -1,4 +1,0 @@
-image_id: kk_018.jpg
-has_cancelled_work: false
-regions:
-  []

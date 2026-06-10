@@ -1,6 +1,0 @@
-image_id: kk_044.jpg
-has_cancelled_work: false
-regions:
-  - label: valid_answer
-    box: [140, 795, 410, 845]
-    recommendation: keep_as_answer

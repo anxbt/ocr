@@ -1,0 +1,45 @@
+{
+  "model": "rfdetr_m",
+  "conf": 0.25,
+  "class_id_offset_used": 1,
+  "per_class": {
+    "crossed_out": {
+      "gt": 121,
+      "detected": 68,
+      "recall": 0.562,
+      "miss_rate": 0.438
+    },
+    "scribbled_out": {
+      "gt": 282,
+      "detected": 174,
+      "recall": 0.617,
+      "miss_rate": 0.383
+    },
+    "large_cut": {
+      "gt": 26,
+      "detected": 19,
+      "recall": 0.731,
+      "miss_rate": 0.269
+    },
+    "overwritten": {
+      "gt": 48,
+      "detected": 8,
+      "recall": 0.167,
+      "miss_rate": 0.833
+    },
+    "unclear": {
+      "gt": 19,
+      "detected": 0,
+      "recall": 0.0,
+      "miss_rate": 1.0
+    },
+    "valid_answer": {
+      "gt": 74,
+      "detected": 38,
+      "recall": 0.514,
+      "miss_rate": 0.486
+    }
+  },
+  "total_missed_boxes": 263,
+  "rendered_miss_images": 18
+}

@@ -1,6 +1,0 @@
-image_id: kk_004.jpg
-has_cancelled_work: true
-regions:
-  - label: cancelled_work
-    box: [340, 285, 1029, 1020]
-    recommendation: ignore_for_grading

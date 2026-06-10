@@ -1,0 +1,27 @@
+{
+  "model": "rfdetr_m",
+  "degraded": false,
+  "n_images": 150,
+  "n_gt_boxes": 570,
+  "iou_threshold": 0.5,
+  "by_conf": {
+    "conf_0.25": {
+      "precision": 0.45,
+      "recall": 0.626,
+      "miss_rate": 0.374,
+      "fp_per_image": 2.91,
+      "TP": 357,
+      "FP": 436,
+      "FN": 213
+    },
+    "conf_0.4": {
+      "precision": 0.733,
+      "recall": 0.428,
+      "miss_rate": 0.572,
+      "fp_per_image": 0.59,
+      "TP": 244,
+      "FP": 89,
+      "FN": 326
+    }
+  }
+}

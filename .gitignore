@@ -1,9 +1,131 @@
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-data/raw/
-outputs/
-logs/
-models/*.bin
-models/*.pt
+# ============================================================
+# Secrets  —  NOTE: .env was already committed; ROTATE the key.
+# ============================================================
 .env
+.env.*
+!.env.example
+*.key
+secrets*.json
+credentials*.json
+
+# ============================================================
+# Datasets & images (the bulk of the bloat)
+# Keep ONLY the frozen-split definition for reproducibility.
+# ============================================================
+/data/*
+!/data/yolo_manual
+/data/yolo_manual/*
+!/data/yolo_manual/split.json
+
+# images anywhere (belt-and-suspenders)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.pdf
+
+# ============================================================
+# Model weights / binaries
+# ============================================================
+*.pth
+*.pt
+*.bin
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+*.tflite
+*.pkl
+*.npy
+*.npz
+
+# ============================================================
+# Training / inference outputs
+# ============================================================
+runs/
+outputs/
+outputs_*/
+logs/
+wandb/
+mlruns/
+lightning_logs/
+events.out.tfevents.*
+*.tfevents.*
+*.log
+
+# ============================================================
+# Handoff bundles & archives
+# ============================================================
+handoff_*/
+handoff*.zip
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+dist/
+
+# ============================================================
+# AI-assistant local dirs (installed skills/state — not this project's code)
+# To publish only our skill: git add -f .claude/skills/handoff-packager
+# ============================================================
+.claude/
+.gemini/
+.codex/
+.agents/
+.cursor/
+
+# ============================================================
+# Scratch / experimental dataset dirs + generated handoff bundles
+# ============================================================
+scratch_*/
+*_dataset_batch_*/
+handoff/
+
+# ============================================================
+# Raw student-handwriting dataset batches — PII (real pages + transcripts), never commit
+# ============================================================
+student_handwriting_*/
+*_remainder_batch_*/
+items/
+
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# OS / editor
+# ============================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ============================================================
+# Model export bundles (large weights — share off-git, never commit)
+# ============================================================
+export_rfdetr/
+export_*/
+
+# ============================================================
+# README assets — ALLOW only safe charts/diagrams here (NO student PII)
+# ============================================================
+!docs/assets/
+!docs/assets/*.png

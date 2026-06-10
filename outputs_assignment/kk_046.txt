@@ -1,9 +1,0 @@
-image_id: kk_046.jpg
-has_cancelled_work: true
-regions:
-  - label: cancelled_work
-    box: [105, 260, 340, 570]
-    recommendation: ignore_for_grading
-  - label: valid_answer
-    box: [198, 760, 340, 835]
-    recommendation: keep_as_answer

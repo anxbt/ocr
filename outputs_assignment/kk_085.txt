@@ -1,5 +1,0 @@
-image_id: kk_085.jpg
-status: labeling_failed
-has_cancelled_work: unknown
-regions: []
-note: VLM labeling did not produce a result for this image - manual review required

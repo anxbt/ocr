@@ -1,0 +1,2632 @@
+[
+  {
+    "image": "img_0014.jpg",
+    "class": "valid_answer",
+    "box": [
+      147.0,
+      924.0,
+      245.0,
+      995.0
+    ]
+  },
+  {
+    "image": "img_0014.jpg",
+    "class": "crossed_out",
+    "box": [
+      599.0,
+      1360.0,
+      845.0,
+      1428.0
+    ]
+  },
+  {
+    "image": "img_0014.jpg",
+    "class": "valid_answer",
+    "box": [
+      562.0,
+      1045.0,
+      1037.0,
+      1105.0
+    ]
+  },
+  {
+    "image": "img_0055.jpg",
+    "class": "scribbled_out",
+    "box": [
+      171.0,
+      570.0,
+      352.0,
+      606.0
+    ]
+  },
+  {
+    "image": "img_0055.jpg",
+    "class": "scribbled_out",
+    "box": [
+      65.0,
+      161.0,
+      91.0,
+      198.0
+    ]
+  },
+  {
+    "image": "img_0063.jpg",
+    "class": "crossed_out",
+    "box": [
+      513.0,
+      998.0,
+      994.0,
+      1436.0
+    ]
+  },
+  {
+    "image": "img_0095.jpg",
+    "class": "scribbled_out",
+    "box": [
+      159.0,
+      366.0,
+      286.0,
+      421.0
+    ]
+  },
+  {
+    "image": "img_0095.jpg",
+    "class": "crossed_out",
+    "box": [
+      166.0,
+      1199.0,
+      351.0,
+      1255.0
+    ]
+  },
+  {
+    "image": "img_0095.jpg",
+    "class": "crossed_out",
+    "box": [
+      819.0,
+      1483.0,
+      918.0,
+      1522.0
+    ]
+  },
+  {
+    "image": "img_0095.jpg",
+    "class": "crossed_out",
+    "box": [
+      177.0,
+      1737.0,
+      222.0,
+      1773.0
+    ]
+  },
+  {
+    "image": "img_0122.jpg",
+    "class": "crossed_out",
+    "box": [
+      95.0,
+      294.0,
+      142.0,
+      331.0
+    ]
+  },
+  {
+    "image": "img_0139.jpg",
+    "class": "unclear",
+    "box": [
+      514.0,
+      433.0,
+      640.0,
+      499.0
+    ]
+  },
+  {
+    "image": "img_0144.jpg",
+    "class": "scribbled_out",
+    "box": [
+      840.0,
+      392.0,
+      916.0,
+      515.0
+    ]
+  },
+  {
+    "image": "img_0144.jpg",
+    "class": "overwritten",
+    "box": [
+      637.0,
+      846.0,
+      669.0,
+      880.0
+    ]
+  },
+  {
+    "image": "img_0144.jpg",
+    "class": "scribbled_out",
+    "box": [
+      477.0,
+      877.0,
+      519.0,
+      934.0
+    ]
+  },
+  {
+    "image": "img_0144.jpg",
+    "class": "crossed_out",
+    "box": [
+      485.0,
+      1424.0,
+      541.0,
+      1447.0
+    ]
+  },
+  {
+    "image": "img_0144.jpg",
+    "class": "scribbled_out",
+    "box": [
+      411.0,
+      1461.0,
+      437.0,
+      1484.0
+    ]
+  },
+  {
+    "image": "img_0144.jpg",
+    "class": "unclear",
+    "box": [
+      119.0,
+      1499.0,
+      147.0,
+      1542.0
+    ]
+  },
+  {
+    "image": "img_0151.jpg",
+    "class": "scribbled_out",
+    "box": [
+      264.0,
+      447.0,
+      303.0,
+      496.0
+    ]
+  },
+  {
+    "image": "img_0151.jpg",
+    "class": "scribbled_out",
+    "box": [
+      450.0,
+      452.0,
+      483.0,
+      494.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "crossed_out",
+    "box": [
+      137.0,
+      442.0,
+      254.0,
+      467.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "scribbled_out",
+    "box": [
+      413.0,
+      468.0,
+      435.0,
+      492.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "unclear",
+    "box": [
+      657.0,
+      609.0,
+      782.0,
+      640.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "unclear",
+    "box": [
+      625.0,
+      642.0,
+      756.0,
+      677.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "unclear",
+    "box": [
+      679.0,
+      677.0,
+      809.0,
+      703.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "scribbled_out",
+    "box": [
+      388.0,
+      519.0,
+      402.0,
+      533.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "unclear",
+    "box": [
+      508.0,
+      1040.0,
+      539.0,
+      1080.0
+    ]
+  },
+  {
+    "image": "img_0155.jpg",
+    "class": "unclear",
+    "box": [
+      521.0,
+      991.0,
+      545.0,
+      1024.0
+    ]
+  },
+  {
+    "image": "img_0172.jpg",
+    "class": "crossed_out",
+    "box": [
+      283.0,
+      287.0,
+      443.0,
+      333.0
+    ]
+  },
+  {
+    "image": "img_0172.jpg",
+    "class": "crossed_out",
+    "box": [
+      297.0,
+      365.0,
+      445.0,
+      401.0
+    ]
+  },
+  {
+    "image": "img_0172.jpg",
+    "class": "crossed_out",
+    "box": [
+      371.0,
+      474.0,
+      622.0,
+      512.0
+    ]
+  },
+  {
+    "image": "img_0172.jpg",
+    "class": "crossed_out",
+    "box": [
+      311.0,
+      577.0,
+      490.0,
+      622.0
+    ]
+  },
+  {
+    "image": "img_0198.jpg",
+    "class": "scribbled_out",
+    "box": [
+      454.0,
+      826.0,
+      484.0,
+      871.0
+    ]
+  },
+  {
+    "image": "img_0201.jpg",
+    "class": "scribbled_out",
+    "box": [
+      515.0,
+      715.0,
+      572.0,
+      736.0
+    ]
+  },
+  {
+    "image": "img_0201.jpg",
+    "class": "scribbled_out",
+    "box": [
+      504.0,
+      737.0,
+      597.0,
+      774.0
+    ]
+  },
+  {
+    "image": "img_0203.jpg",
+    "class": "scribbled_out",
+    "box": [
+      629.0,
+      553.0,
+      715.0,
+      602.0
+    ]
+  },
+  {
+    "image": "img_0210.jpg",
+    "class": "scribbled_out",
+    "box": [
+      355.0,
+      1276.0,
+      531.0,
+      1359.0
+    ]
+  },
+  {
+    "image": "img_0218.jpg",
+    "class": "scribbled_out",
+    "box": [
+      680.0,
+      649.0,
+      707.0,
+      683.0
+    ]
+  },
+  {
+    "image": "img_0222.jpg",
+    "class": "crossed_out",
+    "box": [
+      159.0,
+      287.0,
+      270.0,
+      309.0
+    ]
+  },
+  {
+    "image": "img_0222.jpg",
+    "class": "scribbled_out",
+    "box": [
+      139.0,
+      466.0,
+      423.0,
+      535.0
+    ]
+  },
+  {
+    "image": "img_0242.jpg",
+    "class": "valid_answer",
+    "box": [
+      216.0,
+      244.0,
+      391.0,
+      348.0
+    ]
+  },
+  {
+    "image": "img_0269.jpg",
+    "class": "valid_answer",
+    "box": [
+      89.0,
+      1307.0,
+      322.0,
+      1368.0
+    ]
+  },
+  {
+    "image": "img_0300.jpg",
+    "class": "scribbled_out",
+    "box": [
+      221.0,
+      1204.0,
+      542.0,
+      1254.0
+    ]
+  },
+  {
+    "image": "img_0300.jpg",
+    "class": "scribbled_out",
+    "box": [
+      812.0,
+      612.0,
+      939.0,
+      639.0
+    ]
+  },
+  {
+    "image": "img_0300.jpg",
+    "class": "scribbled_out",
+    "box": [
+      622.0,
+      713.0,
+      642.0,
+      733.0
+    ]
+  },
+  {
+    "image": "img_0300.jpg",
+    "class": "unclear",
+    "box": [
+      359.0,
+      538.0,
+      402.0,
+      593.0
+    ]
+  },
+  {
+    "image": "img_0300.jpg",
+    "class": "unclear",
+    "box": [
+      395.0,
+      608.0,
+      429.0,
+      645.0
+    ]
+  },
+  {
+    "image": "img_0300.jpg",
+    "class": "unclear",
+    "box": [
+      301.0,
+      550.0,
+      332.0,
+      584.0
+    ]
+  },
+  {
+    "image": "img_0330.jpg",
+    "class": "valid_answer",
+    "box": [
+      437.0,
+      656.0,
+      514.0,
+      721.0
+    ]
+  },
+  {
+    "image": "img_0330.jpg",
+    "class": "scribbled_out",
+    "box": [
+      495.0,
+      1461.0,
+      532.0,
+      1500.0
+    ]
+  },
+  {
+    "image": "img_0335.jpg",
+    "class": "valid_answer",
+    "box": [
+      438.0,
+      509.0,
+      502.0,
+      574.0
+    ]
+  },
+  {
+    "image": "img_0343.jpg",
+    "class": "large_cut",
+    "box": [
+      295.0,
+      967.0,
+      474.0,
+      1171.0
+    ]
+  },
+  {
+    "image": "img_0343.jpg",
+    "class": "crossed_out",
+    "box": [
+      295.0,
+      848.0,
+      346.0,
+      872.0
+    ]
+  },
+  {
+    "image": "img_0351.jpg",
+    "class": "crossed_out",
+    "box": [
+      136.0,
+      954.0,
+      392.0,
+      985.0
+    ]
+  },
+  {
+    "image": "img_0351.jpg",
+    "class": "crossed_out",
+    "box": [
+      139.0,
+      993.0,
+      366.0,
+      1018.0
+    ]
+  },
+  {
+    "image": "img_0351.jpg",
+    "class": "crossed_out",
+    "box": [
+      139.0,
+      1025.0,
+      375.0,
+      1057.0
+    ]
+  },
+  {
+    "image": "img_0351.jpg",
+    "class": "crossed_out",
+    "box": [
+      132.0,
+      1055.0,
+      303.0,
+      1086.0
+    ]
+  },
+  {
+    "image": "img_0351.jpg",
+    "class": "scribbled_out",
+    "box": [
+      459.0,
+      936.0,
+      743.0,
+      1036.0
+    ]
+  },
+  {
+    "image": "img_0352.jpg",
+    "class": "crossed_out",
+    "box": [
+      145.0,
+      653.0,
+      580.0,
+      676.0
+    ]
+  },
+  {
+    "image": "img_0352.jpg",
+    "class": "crossed_out",
+    "box": [
+      580.0,
+      659.0,
+      841.0,
+      682.0
+    ]
+  },
+  {
+    "image": "img_0368.jpg",
+    "class": "crossed_out",
+    "box": [
+      256.0,
+      628.0,
+      337.0,
+      678.0
+    ]
+  },
+  {
+    "image": "img_0368.jpg",
+    "class": "crossed_out",
+    "box": [
+      849.0,
+      573.0,
+      974.0,
+      621.0
+    ]
+  },
+  {
+    "image": "img_0368.jpg",
+    "class": "crossed_out",
+    "box": [
+      856.0,
+      648.0,
+      1003.0,
+      697.0
+    ]
+  },
+  {
+    "image": "img_0429.jpg",
+    "class": "scribbled_out",
+    "box": [
+      318.0,
+      730.0,
+      338.0,
+      757.0
+    ]
+  },
+  {
+    "image": "img_0452.jpg",
+    "class": "scribbled_out",
+    "box": [
+      149.0,
+      365.0,
+      607.0,
+      402.0
+    ]
+  },
+  {
+    "image": "img_0452.jpg",
+    "class": "scribbled_out",
+    "box": [
+      199.0,
+      404.0,
+      424.0,
+      436.0
+    ]
+  },
+  {
+    "image": "img_0452.jpg",
+    "class": "scribbled_out",
+    "box": [
+      161.0,
+      509.0,
+      211.0,
+      543.0
+    ]
+  },
+  {
+    "image": "img_0452.jpg",
+    "class": "scribbled_out",
+    "box": [
+      306.0,
+      168.0,
+      343.0,
+      197.0
+    ]
+  },
+  {
+    "image": "img_0458.jpg",
+    "class": "scribbled_out",
+    "box": [
+      649.0,
+      33.0,
+      710.0,
+      116.0
+    ]
+  },
+  {
+    "image": "img_0458.jpg",
+    "class": "scribbled_out",
+    "box": [
+      748.0,
+      56.0,
+      794.0,
+      133.0
+    ]
+  },
+  {
+    "image": "img_0463.jpg",
+    "class": "scribbled_out",
+    "box": [
+      277.0,
+      429.0,
+      347.0,
+      461.0
+    ]
+  },
+  {
+    "image": "img_0463.jpg",
+    "class": "crossed_out",
+    "box": [
+      118.0,
+      957.0,
+      416.0,
+      1092.0
+    ]
+  },
+  {
+    "image": "img_0474.jpg",
+    "class": "crossed_out",
+    "box": [
+      117.0,
+      373.0,
+      173.0,
+      442.0
+    ]
+  },
+  {
+    "image": "img_0474.jpg",
+    "class": "scribbled_out",
+    "box": [
+      492.0,
+      780.0,
+      525.0,
+      818.0
+    ]
+  },
+  {
+    "image": "img_0480.jpg",
+    "class": "unclear",
+    "box": [
+      697.0,
+      909.0,
+      736.0,
+      948.0
+    ]
+  },
+  {
+    "image": "img_0480.jpg",
+    "class": "unclear",
+    "box": [
+      690.0,
+      947.0,
+      727.0,
+      1003.0
+    ]
+  },
+  {
+    "image": "img_0480.jpg",
+    "class": "crossed_out",
+    "box": [
+      182.0,
+      995.0,
+      474.0,
+      1046.0
+    ]
+  },
+  {
+    "image": "img_0492.jpg",
+    "class": "crossed_out",
+    "box": [
+      157.0,
+      47.0,
+      928.0,
+      159.0
+    ]
+  },
+  {
+    "image": "img_0499.jpg",
+    "class": "unclear",
+    "box": [
+      239.0,
+      151.0,
+      336.0,
+      198.0
+    ]
+  },
+  {
+    "image": "img_0499.jpg",
+    "class": "scribbled_out",
+    "box": [
+      363.0,
+      698.0,
+      384.0,
+      717.0
+    ]
+  },
+  {
+    "image": "img_0499.jpg",
+    "class": "valid_answer",
+    "box": [
+      586.0,
+      223.0,
+      648.0,
+      274.0
+    ]
+  },
+  {
+    "image": "img_0524.jpg",
+    "class": "crossed_out",
+    "box": [
+      643.0,
+      266.0,
+      741.0,
+      433.0
+    ]
+  },
+  {
+    "image": "img_0564.jpg",
+    "class": "scribbled_out",
+    "box": [
+      502.0,
+      496.0,
+      611.0,
+      556.0
+    ]
+  },
+  {
+    "image": "img_0564.jpg",
+    "class": "scribbled_out",
+    "box": [
+      478.0,
+      363.0,
+      510.0,
+      422.0
+    ]
+  },
+  {
+    "image": "img_0564.jpg",
+    "class": "scribbled_out",
+    "box": [
+      171.0,
+      700.0,
+      195.0,
+      725.0
+    ]
+  },
+  {
+    "image": "img_0569.jpg",
+    "class": "crossed_out",
+    "box": [
+      486.0,
+      700.0,
+      520.0,
+      717.0
+    ]
+  },
+  {
+    "image": "img_0569.jpg",
+    "class": "crossed_out",
+    "box": [
+      490.0,
+      719.0,
+      536.0,
+      739.0
+    ]
+  },
+  {
+    "image": "img_0569.jpg",
+    "class": "crossed_out",
+    "box": [
+      393.0,
+      778.0,
+      409.0,
+      799.0
+    ]
+  },
+  {
+    "image": "img_0569.jpg",
+    "class": "valid_answer",
+    "box": [
+      822.0,
+      692.0,
+      986.0,
+      734.0
+    ]
+  },
+  {
+    "image": "img_0571.jpg",
+    "class": "scribbled_out",
+    "box": [
+      303.0,
+      559.0,
+      324.0,
+      580.0
+    ]
+  },
+  {
+    "image": "img_0575.jpg",
+    "class": "scribbled_out",
+    "box": [
+      349.0,
+      152.0,
+      392.0,
+      183.0
+    ]
+  },
+  {
+    "image": "img_0586.jpg",
+    "class": "scribbled_out",
+    "box": [
+      611.0,
+      495.0,
+      765.0,
+      520.0
+    ]
+  },
+  {
+    "image": "img_0586.jpg",
+    "class": "crossed_out",
+    "box": [
+      1031.0,
+      744.0,
+      1116.0,
+      820.0
+    ]
+  },
+  {
+    "image": "img_0586.jpg",
+    "class": "scribbled_out",
+    "box": [
+      735.0,
+      569.0,
+      832.0,
+      588.0
+    ]
+  },
+  {
+    "image": "img_0586.jpg",
+    "class": "scribbled_out",
+    "box": [
+      570.0,
+      415.0,
+      618.0,
+      450.0
+    ]
+  },
+  {
+    "image": "img_0592.jpg",
+    "class": "scribbled_out",
+    "box": [
+      468.0,
+      757.0,
+      589.0,
+      790.0
+    ]
+  },
+  {
+    "image": "img_0592.jpg",
+    "class": "scribbled_out",
+    "box": [
+      343.0,
+      757.0,
+      428.0,
+      808.0
+    ]
+  },
+  {
+    "image": "img_0623.jpg",
+    "class": "crossed_out",
+    "box": [
+      231.0,
+      459.0,
+      530.0,
+      506.0
+    ]
+  },
+  {
+    "image": "img_0623.jpg",
+    "class": "crossed_out",
+    "box": [
+      331.0,
+      578.0,
+      433.0,
+      613.0
+    ]
+  },
+  {
+    "image": "img_0623.jpg",
+    "class": "overwritten",
+    "box": [
+      233.0,
+      387.0,
+      263.0,
+      409.0
+    ]
+  },
+  {
+    "image": "img_0714.jpg",
+    "class": "scribbled_out",
+    "box": [
+      218.0,
+      462.0,
+      377.0,
+      641.0
+    ]
+  },
+  {
+    "image": "img_0722.jpg",
+    "class": "overwritten",
+    "box": [
+      242.0,
+      226.0,
+      262.0,
+      253.0
+    ]
+  },
+  {
+    "image": "img_0756.jpg",
+    "class": "scribbled_out",
+    "box": [
+      222.0,
+      777.0,
+      319.0,
+      821.0
+    ]
+  },
+  {
+    "image": "img_0764.jpg",
+    "class": "overwritten",
+    "box": [
+      369.0,
+      1978.0,
+      414.0,
+      2052.0
+    ]
+  },
+  {
+    "image": "img_0764.jpg",
+    "class": "crossed_out",
+    "box": [
+      270.0,
+      659.0,
+      307.0,
+      697.0
+    ]
+  },
+  {
+    "image": "img_0769.jpg",
+    "class": "unclear",
+    "box": [
+      50.0,
+      378.0,
+      894.0,
+      747.0
+    ]
+  },
+  {
+    "image": "img_0769.jpg",
+    "class": "unclear",
+    "box": [
+      659.0,
+      849.0,
+      945.0,
+      975.0
+    ]
+  },
+  {
+    "image": "img_0770.jpg",
+    "class": "scribbled_out",
+    "box": [
+      501.0,
+      1213.0,
+      579.0,
+      1256.0
+    ]
+  },
+  {
+    "image": "img_0770.jpg",
+    "class": "scribbled_out",
+    "box": [
+      305.0,
+      1264.0,
+      322.0,
+      1296.0
+    ]
+  },
+  {
+    "image": "img_0770.jpg",
+    "class": "valid_answer",
+    "box": [
+      872.0,
+      541.0,
+      996.0,
+      627.0
+    ]
+  },
+  {
+    "image": "img_0776.jpg",
+    "class": "valid_answer",
+    "box": [
+      113.0,
+      177.0,
+      240.0,
+      247.0
+    ]
+  },
+  {
+    "image": "img_0804.jpg",
+    "class": "crossed_out",
+    "box": [
+      333.0,
+      533.0,
+      713.0,
+      618.0
+    ]
+  },
+  {
+    "image": "img_0804.jpg",
+    "class": "scribbled_out",
+    "box": [
+      507.0,
+      815.0,
+      541.0,
+      864.0
+    ]
+  },
+  {
+    "image": "img_0804.jpg",
+    "class": "scribbled_out",
+    "box": [
+      395.0,
+      481.0,
+      422.0,
+      520.0
+    ]
+  },
+  {
+    "image": "img_0806.jpg",
+    "class": "scribbled_out",
+    "box": [
+      767.0,
+      1331.0,
+      881.0,
+      1386.0
+    ]
+  },
+  {
+    "image": "img_0806.jpg",
+    "class": "scribbled_out",
+    "box": [
+      233.0,
+      1311.0,
+      267.0,
+      1344.0
+    ]
+  },
+  {
+    "image": "img_0806.jpg",
+    "class": "crossed_out",
+    "box": [
+      195.0,
+      795.0,
+      461.0,
+      835.0
+    ]
+  },
+  {
+    "image": "img_0806.jpg",
+    "class": "crossed_out",
+    "box": [
+      212.0,
+      871.0,
+      426.0,
+      894.0
+    ]
+  },
+  {
+    "image": "img_0806.jpg",
+    "class": "crossed_out",
+    "box": [
+      193.0,
+      897.0,
+      465.0,
+      926.0
+    ]
+  },
+  {
+    "image": "img_0810.jpg",
+    "class": "overwritten",
+    "box": [
+      174.0,
+      719.0,
+      196.0,
+      752.0
+    ]
+  },
+  {
+    "image": "img_0817.jpg",
+    "class": "overwritten",
+    "box": [
+      639.0,
+      1023.0,
+      726.0,
+      1063.0
+    ]
+  },
+  {
+    "image": "img_0846.jpg",
+    "class": "crossed_out",
+    "box": [
+      361.0,
+      660.0,
+      603.0,
+      754.0
+    ]
+  },
+  {
+    "image": "img_0846.jpg",
+    "class": "crossed_out",
+    "box": [
+      611.0,
+      1111.0,
+      862.0,
+      1147.0
+    ]
+  },
+  {
+    "image": "img_0846.jpg",
+    "class": "scribbled_out",
+    "box": [
+      694.0,
+      1223.0,
+      832.0,
+      1281.0
+    ]
+  },
+  {
+    "image": "img_0846.jpg",
+    "class": "scribbled_out",
+    "box": [
+      276.0,
+      1144.0,
+      457.0,
+      1189.0
+    ]
+  },
+  {
+    "image": "img_0850.jpg",
+    "class": "valid_answer",
+    "box": [
+      278.0,
+      408.0,
+      365.0,
+      446.0
+    ]
+  },
+  {
+    "image": "img_0850.jpg",
+    "class": "valid_answer",
+    "box": [
+      171.0,
+      1080.0,
+      420.0,
+      1120.0
+    ]
+  },
+  {
+    "image": "img_0850.jpg",
+    "class": "valid_answer",
+    "box": [
+      504.0,
+      1013.0,
+      642.0,
+      1059.0
+    ]
+  },
+  {
+    "image": "img_0888.jpg",
+    "class": "scribbled_out",
+    "box": [
+      342.0,
+      668.0,
+      416.0,
+      893.0
+    ]
+  },
+  {
+    "image": "img_0888.jpg",
+    "class": "scribbled_out",
+    "box": [
+      276.0,
+      555.0,
+      352.0,
+      615.0
+    ]
+  },
+  {
+    "image": "img_0888.jpg",
+    "class": "overwritten",
+    "box": [
+      1003.0,
+      194.0,
+      1029.0,
+      228.0
+    ]
+  },
+  {
+    "image": "img_0893.jpg",
+    "class": "scribbled_out",
+    "box": [
+      277.0,
+      536.0,
+      338.0,
+      611.0
+    ]
+  },
+  {
+    "image": "img_0893.jpg",
+    "class": "scribbled_out",
+    "box": [
+      672.0,
+      489.0,
+      734.0,
+      542.0
+    ]
+  },
+  {
+    "image": "img_0893.jpg",
+    "class": "unclear",
+    "box": [
+      336.0,
+      860.0,
+      359.0,
+      888.0
+    ]
+  },
+  {
+    "image": "img_0948.jpg",
+    "class": "scribbled_out",
+    "box": [
+      105.0,
+      622.0,
+      313.0,
+      702.0
+    ]
+  },
+  {
+    "image": "img_0948.jpg",
+    "class": "scribbled_out",
+    "box": [
+      330.0,
+      630.0,
+      514.0,
+      667.0
+    ]
+  },
+  {
+    "image": "img_0948.jpg",
+    "class": "valid_answer",
+    "box": [
+      267.0,
+      842.0,
+      367.0,
+      927.0
+    ]
+  },
+  {
+    "image": "img_0957.jpg",
+    "class": "scribbled_out",
+    "box": [
+      113.0,
+      597.0,
+      143.0,
+      644.0
+    ]
+  },
+  {
+    "image": "img_0968.jpg",
+    "class": "scribbled_out",
+    "box": [
+      213.0,
+      1337.0,
+      1250.0,
+      1638.0
+    ]
+  },
+  {
+    "image": "img_0968.jpg",
+    "class": "scribbled_out",
+    "box": [
+      504.0,
+      2183.0,
+      946.0,
+      2286.0
+    ]
+  },
+  {
+    "image": "img_0968.jpg",
+    "class": "scribbled_out",
+    "box": [
+      1152.0,
+      2009.0,
+      1270.0,
+      2147.0
+    ]
+  },
+  {
+    "image": "img_0968.jpg",
+    "class": "scribbled_out",
+    "box": [
+      523.0,
+      1813.0,
+      646.0,
+      1939.0
+    ]
+  },
+  {
+    "image": "img_0969.jpg",
+    "class": "scribbled_out",
+    "box": [
+      839.0,
+      358.0,
+      882.0,
+      428.0
+    ]
+  },
+  {
+    "image": "img_0975.jpg",
+    "class": "overwritten",
+    "box": [
+      368.0,
+      806.0,
+      407.0,
+      856.0
+    ]
+  },
+  {
+    "image": "img_0975.jpg",
+    "class": "overwritten",
+    "box": [
+      212.0,
+      661.0,
+      266.0,
+      695.0
+    ]
+  },
+  {
+    "image": "img_0975.jpg",
+    "class": "overwritten",
+    "box": [
+      543.0,
+      91.0,
+      751.0,
+      186.0
+    ]
+  },
+  {
+    "image": "img_0975.jpg",
+    "class": "overwritten",
+    "box": [
+      49.0,
+      250.0,
+      120.0,
+      341.0
+    ]
+  },
+  {
+    "image": "img_0975.jpg",
+    "class": "overwritten",
+    "box": [
+      791.0,
+      684.0,
+      838.0,
+      738.0
+    ]
+  },
+  {
+    "image": "img_0987.jpg",
+    "class": "scribbled_out",
+    "box": [
+      826.0,
+      594.0,
+      1095.0,
+      669.0
+    ]
+  },
+  {
+    "image": "img_0987.jpg",
+    "class": "scribbled_out",
+    "box": [
+      395.0,
+      1438.0,
+      523.0,
+      1534.0
+    ]
+  },
+  {
+    "image": "img_0987.jpg",
+    "class": "scribbled_out",
+    "box": [
+      221.0,
+      2195.0,
+      320.0,
+      2267.0
+    ]
+  },
+  {
+    "image": "img_1039.jpg",
+    "class": "crossed_out",
+    "box": [
+      370.0,
+      1003.0,
+      464.0,
+      1056.0
+    ]
+  },
+  {
+    "image": "img_1051.jpg",
+    "class": "valid_answer",
+    "box": [
+      495.0,
+      1541.0,
+      642.0,
+      1583.0
+    ]
+  },
+  {
+    "image": "img_1064.jpg",
+    "class": "scribbled_out",
+    "box": [
+      960.0,
+      1529.0,
+      1004.0,
+      1552.0
+    ]
+  },
+  {
+    "image": "img_1064.jpg",
+    "class": "overwritten",
+    "box": [
+      332.0,
+      980.0,
+      353.0,
+      1003.0
+    ]
+  },
+  {
+    "image": "img_1073.jpg",
+    "class": "crossed_out",
+    "box": [
+      166.0,
+      337.0,
+      200.0,
+      362.0
+    ]
+  },
+  {
+    "image": "img_1073.jpg",
+    "class": "unclear",
+    "box": [
+      481.0,
+      438.0,
+      517.0,
+      467.0
+    ]
+  },
+  {
+    "image": "img_1116.jpg",
+    "class": "scribbled_out",
+    "box": [
+      459.0,
+      753.0,
+      489.0,
+      765.0
+    ]
+  },
+  {
+    "image": "img_1126.jpg",
+    "class": "overwritten",
+    "box": [
+      747.0,
+      1226.0,
+      793.0,
+      1258.0
+    ]
+  },
+  {
+    "image": "img_1132.jpg",
+    "class": "overwritten",
+    "box": [
+      242.0,
+      491.0,
+      271.0,
+      519.0
+    ]
+  },
+  {
+    "image": "img_1137.jpg",
+    "class": "overwritten",
+    "box": [
+      193.0,
+      1215.0,
+      205.0,
+      1238.0
+    ]
+  },
+  {
+    "image": "img_1137.jpg",
+    "class": "overwritten",
+    "box": [
+      282.0,
+      465.0,
+      295.0,
+      479.0
+    ]
+  },
+  {
+    "image": "img_1137.jpg",
+    "class": "overwritten",
+    "box": [
+      230.0,
+      446.0,
+      245.0,
+      462.0
+    ]
+  },
+  {
+    "image": "img_1137.jpg",
+    "class": "valid_answer",
+    "box": [
+      808.0,
+      405.0,
+      829.0,
+      423.0
+    ]
+  },
+  {
+    "image": "img_1137.jpg",
+    "class": "valid_answer",
+    "box": [
+      708.0,
+      369.0,
+      729.0,
+      385.0
+    ]
+  },
+  {
+    "image": "img_1151.jpg",
+    "class": "overwritten",
+    "box": [
+      403.0,
+      255.0,
+      422.0,
+      276.0
+    ]
+  },
+  {
+    "image": "img_1165.jpg",
+    "class": "crossed_out",
+    "box": [
+      80.0,
+      274.0,
+      307.0,
+      426.0
+    ]
+  },
+  {
+    "image": "img_1168.jpg",
+    "class": "overwritten",
+    "box": [
+      580.0,
+      535.0,
+      612.0,
+      554.0
+    ]
+  },
+  {
+    "image": "img_1168.jpg",
+    "class": "scribbled_out",
+    "box": [
+      334.0,
+      177.0,
+      349.0,
+      187.0
+    ]
+  },
+  {
+    "image": "img_1168.jpg",
+    "class": "scribbled_out",
+    "box": [
+      316.0,
+      426.0,
+      347.0,
+      471.0
+    ]
+  },
+  {
+    "image": "img_1175.jpg",
+    "class": "scribbled_out",
+    "box": [
+      142.0,
+      796.0,
+      163.0,
+      822.0
+    ]
+  },
+  {
+    "image": "img_1175.jpg",
+    "class": "scribbled_out",
+    "box": [
+      744.0,
+      603.0,
+      767.0,
+      833.0
+    ]
+  },
+  {
+    "image": "img_1175.jpg",
+    "class": "crossed_out",
+    "box": [
+      737.0,
+      998.0,
+      856.0,
+      1021.0
+    ]
+  },
+  {
+    "image": "img_1184.jpg",
+    "class": "crossed_out",
+    "box": [
+      899.0,
+      408.0,
+      980.0,
+      448.0
+    ]
+  },
+  {
+    "image": "img_1184.jpg",
+    "class": "overwritten",
+    "box": [
+      942.0,
+      335.0,
+      976.0,
+      361.0
+    ]
+  },
+  {
+    "image": "img_1219.jpg",
+    "class": "crossed_out",
+    "box": [
+      150.0,
+      272.0,
+      244.0,
+      301.0
+    ]
+  },
+  {
+    "image": "img_1234.jpg",
+    "class": "scribbled_out",
+    "box": [
+      409.0,
+      434.0,
+      438.0,
+      479.0
+    ]
+  },
+  {
+    "image": "img_1236.jpg",
+    "class": "large_cut",
+    "box": [
+      500.0,
+      658.0,
+      642.0,
+      779.0
+    ]
+  },
+  {
+    "image": "img_1236.jpg",
+    "class": "large_cut",
+    "box": [
+      659.0,
+      669.0,
+      751.0,
+      817.0
+    ]
+  },
+  {
+    "image": "img_1236.jpg",
+    "class": "large_cut",
+    "box": [
+      782.0,
+      674.0,
+      851.0,
+      824.0
+    ]
+  },
+  {
+    "image": "img_1236.jpg",
+    "class": "large_cut",
+    "box": [
+      853.0,
+      716.0,
+      921.0,
+      837.0
+    ]
+  },
+  {
+    "image": "img_1245.jpg",
+    "class": "overwritten",
+    "box": [
+      986.0,
+      417.0,
+      1009.0,
+      463.0
+    ]
+  },
+  {
+    "image": "img_1245.jpg",
+    "class": "overwritten",
+    "box": [
+      698.0,
+      334.0,
+      723.0,
+      369.0
+    ]
+  },
+  {
+    "image": "img_1245.jpg",
+    "class": "overwritten",
+    "box": [
+      585.0,
+      171.0,
+      613.0,
+      204.0
+    ]
+  },
+  {
+    "image": "img_1245.jpg",
+    "class": "overwritten",
+    "box": [
+      461.0,
+      346.0,
+      521.0,
+      377.0
+    ]
+  },
+  {
+    "image": "img_1245.jpg",
+    "class": "overwritten",
+    "box": [
+      367.0,
+      305.0,
+      384.0,
+      328.0
+    ]
+  },
+  {
+    "image": "img_1248.jpg",
+    "class": "overwritten",
+    "box": [
+      284.0,
+      314.0,
+      311.0,
+      342.0
+    ]
+  },
+  {
+    "image": "img_1259.jpg",
+    "class": "scribbled_out",
+    "box": [
+      332.0,
+      122.0,
+      347.0,
+      148.0
+    ]
+  },
+  {
+    "image": "img_1259.jpg",
+    "class": "scribbled_out",
+    "box": [
+      227.0,
+      158.0,
+      253.0,
+      182.0
+    ]
+  },
+  {
+    "image": "img_1259.jpg",
+    "class": "scribbled_out",
+    "box": [
+      123.0,
+      478.0,
+      304.0,
+      519.0
+    ]
+  },
+  {
+    "image": "img_1260.jpg",
+    "class": "valid_answer",
+    "box": [
+      404.0,
+      506.0,
+      603.0,
+      636.0
+    ]
+  },
+  {
+    "image": "img_1271.jpg",
+    "class": "overwritten",
+    "box": [
+      473.0,
+      452.0,
+      496.0,
+      480.0
+    ]
+  },
+  {
+    "image": "img_1286.jpg",
+    "class": "valid_answer",
+    "box": [
+      168.0,
+      692.0,
+      458.0,
+      720.0
+    ]
+  },
+  {
+    "image": "img_1286.jpg",
+    "class": "valid_answer",
+    "box": [
+      177.0,
+      590.0,
+      562.0,
+      622.0
+    ]
+  },
+  {
+    "image": "img_1305.jpg",
+    "class": "valid_answer",
+    "box": [
+      330.0,
+      628.0,
+      429.0,
+      663.0
+    ]
+  },
+  {
+    "image": "img_1305.jpg",
+    "class": "overwritten",
+    "box": [
+      141.0,
+      633.0,
+      161.0,
+      657.0
+    ]
+  },
+  {
+    "image": "img_1341.jpg",
+    "class": "scribbled_out",
+    "box": [
+      338.0,
+      1428.0,
+      352.0,
+      1446.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "scribbled_out",
+    "box": [
+      711.0,
+      862.0,
+      749.0,
+      890.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "scribbled_out",
+    "box": [
+      350.0,
+      909.0,
+      429.0,
+      934.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "scribbled_out",
+    "box": [
+      378.0,
+      607.0,
+      388.0,
+      620.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "valid_answer",
+    "box": [
+      305.0,
+      649.0,
+      458.0,
+      770.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "overwritten",
+    "box": [
+      434.0,
+      805.0,
+      445.0,
+      830.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "scribbled_out",
+    "box": [
+      393.0,
+      893.0,
+      417.0,
+      905.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "valid_answer",
+    "box": [
+      351.0,
+      891.0,
+      466.0,
+      970.0
+    ]
+  },
+  {
+    "image": "img_1342.jpg",
+    "class": "overwritten",
+    "box": [
+      710.0,
+      492.0,
+      727.0,
+      507.0
+    ]
+  },
+  {
+    "image": "img_1350.jpg",
+    "class": "scribbled_out",
+    "box": [
+      624.0,
+      980.0,
+      673.0,
+      1127.0
+    ]
+  },
+  {
+    "image": "img_1350.jpg",
+    "class": "valid_answer",
+    "box": [
+      561.0,
+      707.0,
+      630.0,
+      790.0
+    ]
+  },
+  {
+    "image": "img_1350.jpg",
+    "class": "valid_answer",
+    "box": [
+      648.0,
+      694.0,
+      706.0,
+      763.0
+    ]
+  },
+  {
+    "image": "img_1350.jpg",
+    "class": "valid_answer",
+    "box": [
+      153.0,
+      466.0,
+      236.0,
+      535.0
+    ]
+  },
+  {
+    "image": "img_1350.jpg",
+    "class": "valid_answer",
+    "box": [
+      248.0,
+      612.0,
+      325.0,
+      665.0
+    ]
+  },
+  {
+    "image": "img_1350.jpg",
+    "class": "valid_answer",
+    "box": [
+      345.0,
+      589.0,
+      415.0,
+      648.0
+    ]
+  },
+  {
+    "image": "img_1353.jpg",
+    "class": "valid_answer",
+    "box": [
+      569.0,
+      484.0,
+      631.0,
+      537.0
+    ]
+  },
+  {
+    "image": "img_1353.jpg",
+    "class": "scribbled_out",
+    "box": [
+      773.0,
+      532.0,
+      785.0,
+      543.0
+    ]
+  },
+  {
+    "image": "img_1353.jpg",
+    "class": "valid_answer",
+    "box": [
+      514.0,
+      604.0,
+      568.0,
+      669.0
+    ]
+  },
+  {
+    "image": "img_1353.jpg",
+    "class": "crossed_out",
+    "box": [
+      580.0,
+      819.0,
+      634.0,
+      843.0
+    ]
+  },
+  {
+    "image": "img_1353.jpg",
+    "class": "scribbled_out",
+    "box": [
+      645.0,
+      822.0,
+      655.0,
+      836.0
+    ]
+  },
+  {
+    "image": "img_1353.jpg",
+    "class": "scribbled_out",
+    "box": [
+      785.0,
+      1239.0,
+      841.0,
+      1259.0
+    ]
+  },
+  {
+    "image": "img_1353.jpg",
+    "class": "valid_answer",
+    "box": [
+      924.0,
+      1143.0,
+      1018.0,
+      1228.0
+    ]
+  },
+  {
+    "image": "img_1370.jpg",
+    "class": "large_cut",
+    "box": [
+      380.0,
+      867.0,
+      447.0,
+      910.0
+    ]
+  },
+  {
+    "image": "img_1373.jpg",
+    "class": "valid_answer",
+    "box": [
+      396.0,
+      1062.0,
+      476.0,
+      1128.0
+    ]
+  },
+  {
+    "image": "img_1373.jpg",
+    "class": "overwritten",
+    "box": [
+      526.0,
+      1244.0,
+      559.0,
+      1281.0
+    ]
+  },
+  {
+    "image": "img_1385.jpg",
+    "class": "overwritten",
+    "box": [
+      251.0,
+      423.0,
+      275.0,
+      442.0
+    ]
+  },
+  {
+    "image": "img_1398.jpg",
+    "class": "overwritten",
+    "box": [
+      408.0,
+      436.0,
+      453.0,
+      463.0
+    ]
+  },
+  {
+    "image": "img_1417.jpg",
+    "class": "scribbled_out",
+    "box": [
+      352.0,
+      415.0,
+      380.0,
+      448.0
+    ]
+  },
+  {
+    "image": "img_1417.jpg",
+    "class": "scribbled_out",
+    "box": [
+      132.0,
+      729.0,
+      222.0,
+      752.0
+    ]
+  },
+  {
+    "image": "img_1417.jpg",
+    "class": "valid_answer",
+    "box": [
+      120.0,
+      901.0,
+      153.0,
+      944.0
+    ]
+  },
+  {
+    "image": "img_1417.jpg",
+    "class": "scribbled_out",
+    "box": [
+      64.0,
+      144.0,
+      82.0,
+      162.0
+    ]
+  },
+  {
+    "image": "img_1432.jpg",
+    "class": "crossed_out",
+    "box": [
+      290.0,
+      322.0,
+      321.0,
+      458.0
+    ]
+  },
+  {
+    "image": "img_1432.jpg",
+    "class": "scribbled_out",
+    "box": [
+      329.0,
+      492.0,
+      360.0,
+      539.0
+    ]
+  },
+  {
+    "image": "img_1432.jpg",
+    "class": "overwritten",
+    "box": [
+      255.0,
+      571.0,
+      286.0,
+      610.0
+    ]
+  },
+  {
+    "image": "img_1432.jpg",
+    "class": "overwritten",
+    "box": [
+      144.0,
+      315.0,
+      177.0,
+      358.0
+    ]
+  },
+  {
+    "image": "img_1432.jpg",
+    "class": "scribbled_out",
+    "box": [
+      187.0,
+      964.0,
+      255.0,
+      1005.0
+    ]
+  },
+  {
+    "image": "img_1447.jpg",
+    "class": "overwritten",
+    "box": [
+      274.0,
+      438.0,
+      299.0,
+      456.0
+    ]
+  },
+  {
+    "image": "img_1461.jpg",
+    "class": "unclear",
+    "box": [
+      197.0,
+      245.0,
+      222.0,
+      270.0
+    ]
+  },
+  {
+    "image": "img_1461.jpg",
+    "class": "unclear",
+    "box": [
+      296.0,
+      274.0,
+      350.0,
+      305.0
+    ]
+  },
+  {
+    "image": "img_1461.jpg",
+    "class": "scribbled_out",
+    "box": [
+      203.0,
+      277.0,
+      247.0,
+      300.0
+    ]
+  },
+  {
+    "image": "img_1461.jpg",
+    "class": "scribbled_out",
+    "box": [
+      203.0,
+      505.0,
+      231.0,
+      523.0
+    ]
+  },
+  {
+    "image": "img_1461.jpg",
+    "class": "scribbled_out",
+    "box": [
+      274.0,
+      501.0,
+      329.0,
+      523.0
+    ]
+  },
+  {
+    "image": "img_1477.jpg",
+    "class": "crossed_out",
+    "box": [
+      519.0,
+      192.0,
+      571.0,
+      646.0
+    ]
+  },
+  {
+    "image": "img_1477.jpg",
+    "class": "crossed_out",
+    "box": [
+      721.0,
+      217.0,
+      760.0,
+      652.0
+    ]
+  },
+  {
+    "image": "img_1477.jpg",
+    "class": "scribbled_out",
+    "box": [
+      67.0,
+      1637.0,
+      137.0,
+      1875.0
+    ]
+  },
+  {
+    "image": "img_1484.jpg",
+    "class": "crossed_out",
+    "box": [
+      46.0,
+      748.0,
+      126.0,
+      779.0
+    ]
+  },
+  {
+    "image": "img_1484.jpg",
+    "class": "scribbled_out",
+    "box": [
+      227.0,
+      1372.0,
+      598.0,
+      1573.0
+    ]
+  },
+  {
+    "image": "img_1484.jpg",
+    "class": "crossed_out",
+    "box": [
+      85.0,
+      1193.0,
+      618.0,
+      1327.0
+    ]
+  },
+  {
+    "image": "img_1499.jpg",
+    "class": "valid_answer",
+    "box": [
+      882.0,
+      1108.0,
+      945.0,
+      1159.0
+    ]
+  },
+  {
+    "image": "img_1499.jpg",
+    "class": "valid_answer",
+    "box": [
+      907.0,
+      1171.0,
+      961.0,
+      1225.0
+    ]
+  },
+  {
+    "image": "img_1499.jpg",
+    "class": "scribbled_out",
+    "box": [
+      940.0,
+      923.0,
+      970.0,
+      942.0
+    ]
+  },
+  {
+    "image": "img_1499.jpg",
+    "class": "scribbled_out",
+    "box": [
+      865.0,
+      734.0,
+      896.0,
+      758.0
+    ]
+  },
+  {
+    "image": "img_1499.jpg",
+    "class": "scribbled_out",
+    "box": [
+      844.0,
+      411.0,
+      891.0,
+      434.0
+    ]
+  },
+  {
+    "image": "img_1505.jpg",
+    "class": "overwritten",
+    "box": [
+      220.0,
+      1353.0,
+      252.0,
+      1387.0
+    ]
+  },
+  {
+    "image": "img_1511.jpg",
+    "class": "scribbled_out",
+    "box": [
+      261.0,
+      208.0,
+      366.0,
+      239.0
+    ]
+  },
+  {
+    "image": "img_1511.jpg",
+    "class": "scribbled_out",
+    "box": [
+      232.0,
+      168.0,
+      250.0,
+      187.0
+    ]
+  },
+  {
+    "image": "img_1511.jpg",
+    "class": "scribbled_out",
+    "box": [
+      174.0,
+      285.0,
+      197.0,
+      305.0
+    ]
+  },
+  {
+    "image": "img_1511.jpg",
+    "class": "scribbled_out",
+    "box": [
+      332.0,
+      253.0,
+      366.0,
+      271.0
+    ]
+  },
+  {
+    "image": "img_1511.jpg",
+    "class": "scribbled_out",
+    "box": [
+      379.0,
+      246.0,
+      400.0,
+      271.0
+    ]
+  },
+  {
+    "image": "img_1511.jpg",
+    "class": "scribbled_out",
+    "box": [
+      383.0,
+      464.0,
+      405.0,
+      479.0
+    ]
+  },
+  {
+    "image": "img_1525.jpg",
+    "class": "large_cut",
+    "box": [
+      907.0,
+      105.0,
+      1150.0,
+      285.0
+    ]
+  },
+  {
+    "image": "img_1525.jpg",
+    "class": "scribbled_out",
+    "box": [
+      595.0,
+      471.0,
+      612.0,
+      488.0
+    ]
+  },
+  {
+    "image": "img_1531.jpg",
+    "class": "overwritten",
+    "box": [
+      940.0,
+      777.0,
+      960.0,
+      809.0
+    ]
+  },
+  {
+    "image": "img_1536.jpg",
+    "class": "scribbled_out",
+    "box": [
+      895.0,
+      221.0,
+      948.0,
+      269.0
+    ]
+  },
+  {
+    "image": "img_1536.jpg",
+    "class": "scribbled_out",
+    "box": [
+      487.0,
+      502.0,
+      501.0,
+      556.0
+    ]
+  },
+  {
+    "image": "img_1537.jpg",
+    "class": "overwritten",
+    "box": [
+      116.0,
+      399.0,
+      160.0,
+      424.0
+    ]
+  },
+  {
+    "image": "img_1539.jpg",
+    "class": "valid_answer",
+    "box": [
+      647.0,
+      569.0,
+      709.0,
+      637.0
+    ]
+  }
+]

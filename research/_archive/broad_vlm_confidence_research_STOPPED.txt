@@ -1,0 +1,1 @@
+Broad 5-track VLM-confidence research workflow (run wf_a08111da, launched 2026-06-05) was STOPPED at the user's request and produced NO output (0-byte result). It was superseded by the focused RF-DETR calibration run (../confidence_calibration/). Kept only as a record.

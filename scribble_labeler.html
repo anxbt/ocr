@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribble Labeler — scratch_dataset_batch_002</title>
+<style>
+  :root { --bg:#1e1e1e; --panel:#252526; --line:#3c3c3c; --fg:#e0e0e0; --accent:#0e639c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { display:flex; gap:10px; align-items:center; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header button, header input { font-size:13px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:4px; padding:6px 10px; cursor:pointer; }
+  button.secondary { background:#3a3d41; }
+  button:disabled { opacity:.4; cursor:default; }
+  input[type=text] { background:#1e1e1e; color:var(--fg); border:1px solid var(--line); border-radius:4px; padding:5px 8px; }
+  #progress { font-variant-numeric:tabular-nums; }
+  #main { display:flex; height:calc(100vh - 50px); }
+  #left { flex:2; overflow:auto; padding:12px; position:relative; }
+  #right { flex:1; min-width:300px; max-width:460px; border-left:1px solid var(--line); display:flex; flex-direction:column; }
+  #imgwrap { position:relative; display:inline-block; user-select:none; }
+  #img { display:block; max-width:100%; }
+  #overlay { position:absolute; inset:0; cursor:crosshair; }
+  .box { position:absolute; border:2px solid; font-size:11px; color:#fff; }
+  .box .tag { position:absolute; top:-18px; left:-2px; padding:0 4px; white-space:nowrap; font-weight:600; }
+  .box.sel { box-shadow:0 0 0 2px #fff inset; }
+  #boxlist { padding:10px 12px; overflow:auto; border-top:1px solid var(--line); }
+  .boxrow { display:flex; gap:6px; align-items:center; margin-bottom:6px; font-size:12px; }
+  .boxrow select, .boxrow input { background:#1e1e1e; color:var(--fg); border:1px solid var(--line); border-radius:3px; padding:3px; font-size:12px; }
+  .boxrow .rec { opacity:.7; font-size:11px; }
+  .swatch { width:12px; height:12px; border-radius:2px; flex:none; }
+  #transcript { flex:1; overflow:auto; padding:12px; white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.5; border-bottom:1px solid var(--line); }
+  #status { padding:6px 12px; font-size:12px; color:#9cdcfe; }
+  .legend { font-size:11px; opacity:.75; padding:0 12px 8px; }
+  kbd { background:#333; border:1px solid #555; border-radius:3px; padding:0 4px; font-size:11px; }
+  #setup { padding:40px; max-width:720px; line-height:1.6; }
+  #setup code { background:#000; padding:2px 6px; border-radius:3px; }
+</style>
+</head>
+<body>
+<header>
+  <button id="openBtn">Open priority_top_1000 folder</button>
+  <span id="progress">—</span>
+  <button id="prevBtn" class="secondary" disabled>◀ Prev</button>
+  <button id="nextBtn" class="secondary" disabled>Next ▶</button>
+  <button id="jumpBtn" class="secondary" disabled>Jump to next unlabeled</button>
+  <button id="noProblemBtn" disabled>No problem region (clean page)</button>
+  <button id="saveBtn" disabled>💾 Save</button>
+  <span style="flex:1"></span>
+  <label style="font-size:12px">Reviewer: <input id="reviewer" type="text" placeholder="your name" size="12"></label>
+  <span id="savestate" style="font-size:12px;opacity:.7"></span>
+</header>
+
+<div id="setup">
+  <h2>Scribble Labeler</h2>
+  <p>Annotates <code>scratch_dataset_batch_002/priority_top_1000</code> — draw labeled boxes over cancelled regions; writes <code>annotation.json</code> back into each item folder.</p>
+  <ol>
+    <li><b>Use Chrome, Edge, or Brave</b> (Safari/Firefox don't support folder write-back).</li>
+    <li>This page must be served from <b>localhost</b> (a secure context). From the repo run:<br>
+      <code>cd /Users/rishav/Desktop/exam-ocr-pipeline &amp;&amp; python3 -m http.server 8000</code><br>
+      then open <code>http://localhost:8000/scribble_labeler.html</code></li>
+    <li>Click <b>Open priority_top_1000 folder</b> and pick<br>
+      <code>~/Downloads/scratch_dataset_batch_002/priority_top_1000</code>, then <b>Allow editing</b>.</li>
+  </ol>
+  <h3>How to label</h3>
+  <ul>
+    <li><b>Drag on the image</b> to draw a box around a cancelled/problem region, then pick its label.</li>
+    <li>If the page is clean, click <b>No problem region</b>.</li>
+    <li>Boxes &amp; labels auto-save to <code>annotation.json</code> when you move to the next page.</li>
+    <li>Shortcuts: <kbd>←</kbd>/<kbd>→</kbd> prev/next, <kbd>1</kbd>–<kbd>6</kbd> set selected box label, <kbd>Backspace</kbd> delete selected box, <kbd>0</kbd> no-problem.</li>
+  </ul>
+  <p class="legend">Recommendation is auto-derived from the label: cancellation types → <i>ignore_for_grading</i>, valid_answer → <i>keep_for_grading</i>, overwritten/unclear → <i>manual_review</i>.</p>
+</div>
+
+<div id="main" style="display:none">
+  <div id="left">
+    <div id="imgwrap"><img id="img" alt=""><div id="overlay"></div></div>
+    <div id="boxlist"></div>
+  </div>
+  <div id="right">
+    <div class="legend" style="padding-top:8px"><b>transcript.md</b> (read alongside the image)</div>
+    <div id="transcript"></div>
+    <div id="status"></div>
+  </div>
+</div>
+
+<script>
+const LABELS = ["crossed_out","large_cut","scribbled_out","overwritten","unclear","valid_answer"];
+const COLORS = { crossed_out:"#e06c75", large_cut:"#d19a66", scribbled_out:"#c678dd", overwritten:"#56b6c2", unclear:"#e5c07b", valid_answer:"#98c379" };
+const REC = { crossed_out:"ignore_for_grading", large_cut:"ignore_for_grading", scribbled_out:"ignore_for_grading", overwritten:"ignore_for_grading", unclear:"manual_review", valid_answer:"keep_for_grading" };
+
+let dirHandle=null, items=[], idx=-1, cur=null, selBox=-1, drawing=null, nat={w:0,h:0};
+
+const $ = id => document.getElementById(id);
+$('reviewer').value = localStorage.getItem('reviewer') || '';
+$('reviewer').addEventListener('change', e => localStorage.setItem('reviewer', e.target.value.trim()));
+
+$('openBtn').onclick = openFolder;
+$('prevBtn').onclick = () => go(idx-1);
+$('nextBtn').onclick = () => go(idx+1);
+$('jumpBtn').onclick = jumpUnlabeled;
+$('noProblemBtn').onclick = setNoProblem;
+
+(function envCheck(){
+  const problem = !window.showDirectoryPicker ? 'browser'
+                : !window.isSecureContext     ? 'context' : null;
+  if (!problem) return;
+  const m = document.createElement('div');
+  m.style.cssText = 'background:#5a1d1d;border:1px solid #a33;padding:12px;border-radius:4px;margin-top:16px;font-size:14px';
+  m.innerHTML = problem === 'browser'
+    ? "⚠️ <b>This browser can’t write folders.</b> Open this page in <b>Chrome, Edge, or Brave</b> — not Safari or Firefox."
+    : "⚠️ <b>Not a secure context</b> — the address bar shows <code>file://</code>. Open it via <b>http://localhost:8000/scribble_labeler.html</b> instead (run <code>python3 -m http.server 8000</code> in the repo first).";
+  $('openBtn').disabled = true;
+  $('setup').appendChild(m);
+})();
+
+async function openFolder(){
+  if (!window.isSecureContext){
+    alert("Not a secure context.\n\nYou opened the file directly (file://). The folder picker only works over http://localhost.\n\nFix: run  python3 -m http.server 8000  in the repo, then open\n  http://localhost:8000/scribble_labeler.html\nin Chrome.");
+    return;
+  }
+  if (!window.showDirectoryPicker){
+    alert("This browser can't access folders.\n\nUse Chrome, Edge, or Brave (NOT Safari or Firefox).");
+    return;
+  }
+  try { dirHandle = await window.showDirectoryPicker({ mode:'readwrite' }); }
+  catch(e){ if (e.name !== 'AbortError') alert("Could not open the folder:\n"+e.name+" — "+e.message); return; }
+  items = [];
+  for await (const [name, h] of dirHandle.entries()){
+    if (h.kind === 'directory' && name.startsWith('scratch_batch_002_')) items.push({ name, handle:h, done:false });
+  }
+  items.sort((a,b)=>a.name.localeCompare(b.name));
+  $('savestate').textContent = 'scanning…';
+  await Promise.all(items.map(async it => {
+    const a = await readJSON(it.handle, 'annotation.json');
+    it.done = a && a.has_problem_region !== null;
+  }));
+  $('setup').style.display='none';
+  $('main').style.display='flex';
+  ['prevBtn','nextBtn','jumpBtn','noProblemBtn','saveBtn'].forEach(b=>$(b).disabled=false);
+  $('saveBtn').onclick = async () => { await save(); };
+  jumpUnlabeled();
+}
+
+async function readJSON(dh,f){ try{ const fh=await dh.getFileHandle(f); return JSON.parse(await (await fh.getFile()).text()); }catch(e){ return null; } }
+async function readText(dh,f){ try{ const fh=await dh.getFileHandle(f); return await (await fh.getFile()).text(); }catch(e){ return ''; } }
+async function readURL(dh,f){ const fh=await dh.getFileHandle(f); return URL.createObjectURL(await fh.getFile()); }
+async function writeJSON(dh,f,obj){ const fh=await dh.getFileHandle(f,{create:true}); const w=await fh.createWritable(); await w.write(JSON.stringify(obj,null,2)); await w.close(); }
+
+async function go(n){
+  if (n<0 || n>=items.length) return;
+  if (cur) await save();
+  idx = n; selBox=-1;
+  const it = items[idx];
+  const ann = await readJSON(it.handle,'annotation.json') || {};
+  cur = {
+    has_problem_region: ann.has_problem_region ?? null,
+    regions: (ann.regions||[]).map(r=>({ id:r.id, label:r.label||'crossed_out', box:r.box||[0,0,0,0], recommendation:r.recommendation||REC[r.label]||'', notes:r.notes||'' })),
+    notes: ann.notes||''
+  };
+  const url = await readURL(it.handle,'full_page.jpg');
+  const img = $('img');
+  img.onload = () => { nat={w:img.naturalWidth,h:img.naturalHeight}; renderBoxes(); };
+  img.src = url;
+  $('transcript').textContent = await readText(it.handle,'transcript.md');
+  $('status').textContent='';
+  updateHeader();
+  renderBoxList();
+}
+
+function updateHeader(){
+  const doneCount = items.filter(i=>i.done).length;
+  $('progress').innerHTML = `<b>${items[idx].name.replace('scratch_batch_002_','#')}</b> &nbsp; ${idx+1}/${items.length} &nbsp; <span style="opacity:.7">${doneCount} labeled</span>`;
+}
+
+function jumpUnlabeled(){
+  const n = items.findIndex(i=>!i.done);
+  go(n>=0 ? n : 0);
+}
+
+const overlay = $('overlay');
+function dispScale(){ return $('img').clientWidth / nat.w; }
+overlay.addEventListener('mousedown', e=>{
+  if (!cur) return;
+  const r = overlay.getBoundingClientRect();
+  drawing = { x0:e.clientX-r.left, y0:e.clientY-r.top, x1:e.clientX-r.left, y1:e.clientY-r.top };
+});
+overlay.addEventListener('mousemove', e=>{
+  if (!drawing) return;
+  const r = overlay.getBoundingClientRect();
+  drawing.x1 = e.clientX-r.left; drawing.y1 = e.clientY-r.top;
+  renderBoxes();
+});
+window.addEventListener('mouseup', ()=>{
+  if (!drawing) return;
+  const s = dispScale();
+  const x1=Math.min(drawing.x0,drawing.x1), y1=Math.min(drawing.y0,drawing.y1);
+  const x2=Math.max(drawing.x0,drawing.x1), y2=Math.max(drawing.y0,drawing.y1);
+  drawing=null;
+  if (x2-x1 < 6 || y2-y1 < 6){ renderBoxes(); return; }
+  const box = [Math.round(x1/s), Math.round(y1/s), Math.round(x2/s), Math.round(y2/s)];
+  cur.regions.push({ id:'region_'+String(cur.regions.length+1).padStart(3,'0')+'_'+Date.now(), label:'crossed_out', box, recommendation:REC.crossed_out, notes:'' });
+  if (cur.has_problem_region === null) cur.has_problem_region = true;
+  selBox = cur.regions.length-1;
+  renderBoxes(); renderBoxList();
+});
+
+function renderBoxes(){
+  const s = dispScale();
+  overlay.innerHTML='';
+  (cur?cur.regions:[]).forEach((rg,i)=>{
+    const d=document.createElement('div'); d.className='box'+(i===selBox?' sel':'');
+    d.style.left=(rg.box[0]*s)+'px'; d.style.top=(rg.box[1]*s)+'px';
+    d.style.width=((rg.box[2]-rg.box[0])*s)+'px'; d.style.height=((rg.box[3]-rg.box[1])*s)+'px';
+    d.style.borderColor=COLORS[rg.label];
+    const t=document.createElement('span'); t.className='tag'; t.style.background=COLORS[rg.label]; t.textContent=(i+1)+' '+rg.label;
+    d.appendChild(t); d.onclick=ev=>{ev.stopPropagation(); selBox=i; renderBoxes(); renderBoxList();};
+    overlay.appendChild(d);
+  });
+  if (drawing){
+    const d=document.createElement('div'); d.className='box'; d.style.borderColor='#fff';
+    d.style.left=Math.min(drawing.x0,drawing.x1)+'px'; d.style.top=Math.min(drawing.y0,drawing.y1)+'px';
+    d.style.width=Math.abs(drawing.x1-drawing.x0)+'px'; d.style.height=Math.abs(drawing.y1-drawing.y0)+'px';
+    overlay.appendChild(d);
+  }
+}
+
+function renderBoxList(){
+  const el=$('boxlist'); el.innerHTML='';
+  if (!cur) return;
+  if (!cur.regions.length){
+    el.innerHTML='<span style="opacity:.6;font-size:12px">No boxes yet. Drag on the image to add one, or click “No problem region”.</span>';
+  }
+  cur.regions.forEach((rg,i)=>{
+    const row=document.createElement('div'); row.className='boxrow';
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=COLORS[rg.label]; row.appendChild(sw);
+    row.appendChild(document.createTextNode((i+1)+'.'));
+    const sel=document.createElement('select');
+    LABELS.forEach(l=>{ const o=document.createElement('option'); o.value=l; o.textContent=l; if(l===rg.label)o.selected=true; sel.appendChild(o); });
+    sel.onchange=()=>{ rg.label=sel.value; rg.recommendation=REC[sel.value]; renderBoxes(); renderBoxList(); };
+    row.appendChild(sel);
+    const rec=document.createElement('span'); rec.className='rec'; rec.textContent='→ '+rg.recommendation; row.appendChild(rec);
+    const note=document.createElement('input'); note.type='text'; note.placeholder='note'; note.value=rg.notes; note.size=10;
+    note.onchange=()=>rg.notes=note.value; row.appendChild(note);
+    const del=document.createElement('button'); del.className='secondary'; del.textContent='✕'; del.style.padding='2px 6px';
+    del.onclick=()=>{ cur.regions.splice(i,1); if(selBox>=cur.regions.length)selBox=-1; renderBoxes(); renderBoxList(); }; row.appendChild(del);
+    el.appendChild(row);
+  });
+}
+
+function setNoProblem(){
+  if (!cur) return;
+  cur.regions=[]; cur.has_problem_region=false; selBox=-1;
+  renderBoxes(); renderBoxList();
+  $('status').textContent='Marked clean (no problem region). Move to next to save.';
+}
+
+async function save(){
+  if (!cur || idx<0) return;
+  const it=items[idx];
+  let hpr = cur.has_problem_region;
+  if (hpr !== false) hpr = cur.regions.some(r=>r.label!=='valid_answer') ? true : (cur.regions.length?false:hpr);
+  const out = {
+    has_problem_region: hpr,
+    regions: cur.regions.map((r,i)=>({
+      id: r.id || ('region_'+String(i+1).padStart(3,'0')+'_'+Date.now()),
+      label: r.label,
+      box: r.box,
+      bbox_xywh: [r.box[0], r.box[1], r.box[2]-r.box[0], r.box[3]-r.box[1]],
+      recommendation: r.recommendation,
+      notes: r.notes
+    })),
+    label_options: LABELS,
+    reviewer: $('reviewer').value.trim(),
+    notes: cur.notes||'',
+    updated_at: new Date().toISOString().replace('Z','+00:00'),
+    schema: {
+      box: "[x_min, y_min, x_max, y_max] in original image pixel coordinates",
+      bbox_xywh: "[x_min, y_min, width, height] in original image pixel coordinates",
+      coordinate_origin: "top-left",
+      pixel_indexing: "0-based continuous image coordinate space"
+    },
+    image: { file: "full_page.jpg", width: nat.w, height: nat.h }
+  };
+  try { await writeJSON(it.handle,'annotation.json',out); it.done = out.has_problem_region!==null; $('savestate').textContent='saved '+it.name.replace('scratch_batch_002_','#'); }
+  catch(e){ $('savestate').textContent='SAVE FAILED: '+e.message; }
+}
+
+window.addEventListener('keydown', e=>{
+  if (e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+  if (e.key==='ArrowRight'){ go(idx+1); e.preventDefault(); }
+  else if (e.key==='ArrowLeft'){ go(idx-1); e.preventDefault(); }
+  else if (e.key>='1'&&e.key<='6'&&selBox>=0){ const l=LABELS[+e.key-1]; cur.regions[selBox].label=l; cur.regions[selBox].recommendation=REC[l]; renderBoxes(); renderBoxList(); }
+  else if ((e.key==='Backspace'||e.key==='Delete')&&selBox>=0){ cur.regions.splice(selBox,1); selBox=-1; renderBoxes(); renderBoxList(); e.preventDefault(); }
+  else if (e.key==='0'){ setNoProblem(); }
+});
+window.addEventListener('resize', renderBoxes);
+</script>
+</body>
+</html>

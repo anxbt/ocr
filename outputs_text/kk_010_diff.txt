@@ -1,26 +1,26 @@
 === kk_010.jpg : OCR diff ===
-Characters before masking: 124
-Characters after masking:  122
-Characters removed:        2
+Characters before masking: 125
+Characters after masking:  96
+Characters removed:        29
 
 Lines removed by masking (these were inside cancelled regions):
   - = √3/2
   - 30/3   60/∅ = 18y        20/√3 + 60/√3        30/3 x √5
-  - 60√3                    → 30+60/√3             = 10√3
+  - 60√3                    => 30+60/√3            => 10√3
+  - 
   - sinθ = p/H
 
 --- unified diff ---
 --- kk_010.jpg BEFORE masking
 +++ kk_010.jpg AFTER masking
-@@ -1,7 +1,7 @@
+@@ -1,7 +1,5 @@
 -= √3/2
-++ √3/2
++sqrt(3)/2
  
 -30/3   60/∅ = 18y        20/√3 + 60/√3        30/3 x √5
-+30/y   60/x = 18y        20/√3 + 60/√3        30/3 x √5
++30/y     60/x = 184     20/13 + 60/13     30/3 x 5
  
--60√3                    → 30+60/√3             = 10√3
-+60√3                → 30+60/√3              = 10√3
- 
+-60√3                    => 30+60/√3            => 10√3
+-
 -sinθ = p/H
-+sin θ = p/H
++60r3          => 30+60/13     => 10r3
